@@ -203,8 +203,8 @@ function TimelineRail({
   }, [activeIndex]);
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between gap-2 mb-2 px-1">
-        <span className="text-[11px] uppercase tracking-[0.14em] text-gray-500 font-semibold">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 mb-2 px-1">
+        <span className="whitespace-nowrap text-[11px] uppercase tracking-[0.14em] text-gray-500 font-semibold">
           하루 흐름
         </span>
         <div className="flex gap-1">
@@ -213,7 +213,7 @@ function TimelineRail({
               key={s}
               type="button"
               onClick={() => onSpeedChange(s)}
-              className={`px-1.5 py-0.5 rounded text-[10px] font-medium border transition-colors ${
+              className={`whitespace-nowrap px-1.5 py-0.5 rounded text-[10px] font-medium border transition-colors ${
                 speed === s
                   ? "bg-accent-500 text-white border-accent-500"
                   : "bg-surface-base text-text-muted border-border-default hover:bg-border-default/40"
@@ -660,7 +660,7 @@ export function Simulator() {
             liveScores={liveScores}
           />
           <AskPanel
-            key={effectiveResponse?.scenario_id ?? "general"}
+            key={effectiveResponse.context_summary}
             response={effectiveResponse}
           />
         </div>
