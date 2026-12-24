@@ -127,7 +127,7 @@ export function SensorDashboard({ scenarioId, overrideSensors }: Props) {
               className={`rounded-lg border p-2.5 transition-colors duration-300 ${
                 s.active
                   ? "border-[oklch(75%_0.15_145)]/30 bg-surface-base"
-                  : "border-border-default bg-surface-muted opacity-60"
+                  : "border-border-default bg-surface-muted opacity-70"
               }`}
             >
               <div className="flex items-center justify-between mb-1">
