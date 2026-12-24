@@ -504,7 +504,7 @@ function useDisplayScores(
       const cleanedBreakdown = [
         {
           source: "post_clean_baseline",
-          label_ko: "청소 직후 baseline (Need 리셋)",
+          label_ko: "청소 직후 남은 점수",
           delta: residualNeed,
           axis: "need" as const,
         },

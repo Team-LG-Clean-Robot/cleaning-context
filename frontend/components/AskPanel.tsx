@@ -20,7 +20,7 @@ export function AskPanel({ response }: Props) {
 
   return (
     <section
-      aria-label="AI 후속 질문"
+      aria-label="질문과 답"
       className="p-5 space-y-3"
     >
       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-2">

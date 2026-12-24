@@ -50,7 +50,7 @@ const SCENARIO_OVERRIDES: ScenarioSensorConfig = {
     weather_api: { value: 0, label: "맑음", active: false },
   },
   pre_sleep: {
-    bed_sensor: { value: 1, label: "점유 중", active: true },
+    bed_sensor: { value: 1, label: "사용 중", active: true },
     motion_sensor: { value: 1, label: "침실 감지", active: true },
     tv: { value: 0, label: "꺼짐", active: false },
     induction: { value: 0, label: "꺼짐", active: false },

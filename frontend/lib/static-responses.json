@@ -339,7 +339,7 @@
           },
           {
             "source": "noise_sleep_extra",
-            "label_ko": "소음 민감도×취침 임박",
+            "label_ko": "취침 전 소음에 민감",
             "delta": -10,
             "axis": "opportunity"
           }

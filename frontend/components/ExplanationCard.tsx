@@ -92,16 +92,16 @@ export function ExplanationCard({
                            border border-border-default rounded-lg px-4 py-2
                            text-[13px] font-medium inline-flex items-center gap-1 select-none"
               >
-                왜 {ROOM_LABEL[top.room_id]}?
+                {ROOM_LABEL[top.room_id]}을 청소하는 이유
                 <span className="text-gray-500 group-open:hidden">▾</span>
                 <span className="text-gray-500 hidden group-open:inline">▴</span>
               </summary>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2.5">
-                <BreakdownAxis title="Need · 얼마나 더러운가" rows={needs} sum={needSum} />
-                <BreakdownAxis title="Opportunity · 지금 청소해도 되는가" rows={opps} sum={oppSum} />
+                <BreakdownAxis title="얼마나 더러운가" rows={needs} sum={needSum} />
+                <BreakdownAxis title="지금 청소해도 되는가" rows={opps} sum={oppSum} />
               </div>
               <div className="flex justify-between items-baseline mt-2.5 pt-2 border-t border-border-default text-[12px] font-semibold">
-                <span>최종 (Need + Opportunity)</span>
+                <span>최종 점수 (두 점수의 합)</span>
                 <span className="font-mono text-text-default">{top.final}</span>
               </div>
             </details>
@@ -115,7 +115,7 @@ export function ExplanationCard({
                          border border-border-default rounded-lg px-4 py-2
                          text-[13px] font-medium inline-flex items-center gap-1 select-none"
             >
-              왜 {excluded.length}개 공간을 제외?
+              {excluded.length}곳을 제외한 이유
               <span className="text-gray-500 group-open:hidden">▾</span>
               <span className="text-gray-500 hidden group-open:inline">▴</span>
             </summary>
@@ -139,7 +139,7 @@ export function ExplanationCard({
                          border border-border-default rounded-lg px-4 py-2
                          text-[13px] font-medium inline-flex items-center gap-1 select-none"
             >
-              센서 → 이벤트 추론 결과
+              센서 신호로 추론한 상황
               <span className="text-gray-500 group-open:hidden">▾</span>
               <span className="text-gray-500 hidden group-open:inline">▴</span>
             </summary>

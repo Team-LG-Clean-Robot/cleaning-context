@@ -3,14 +3,18 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "생활 맥락 로봇청소기 시뮬레이터 | 럭키 금성",
-  description:
-    "LG 로봇청소기가 상황·맥락을 이해해 어디를·언제·어떻게 청소할지 결정하고, 그 이유를 자연어로 설명하는 Physical AI Agent 시뮬레이터.",
+  description: "집 안 상황을 보고 어디부터 청소할지 정하고, 그 이유를 말해 주는 시뮬레이터입니다.",
+  metadataBase: new URL("https://robot-cleaner.askewly.com"),
   openGraph: {
     title: "생활 맥락 로봇청소기 시뮬레이터",
-    description:
-      "AI 가전의 의사결정 UX를 설계하는 실험 — 럭키 금성 · LG전자 가전 멘토링.",
+    description: "집 안 상황을 보고 어디부터 청소할지 정하고, 그 이유를 말해 주는 시뮬레이터입니다.",
+    url: "https://robot-cleaner.askewly.com",
+    siteName: "럭키 금성",
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
+    locale: "ko_KR",
     type: "website",
   },
+  twitter: { card: "summary_large_image", images: ["/og.png"] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

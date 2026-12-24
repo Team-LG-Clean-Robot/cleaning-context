@@ -129,7 +129,7 @@ function skippable(response: SimulateResponse): string {
       sentences.push(`${name} 우선순위가 낮아 지금 청소에서 제외합니다.`);
     } else if (isOccupied(r)) {
       sentences.push(
-        `${name} ${quote(reason)} 상황이고 사용자가 머무르고 있어 지금 청소에서 제외합니다.`,
+        `${name} ${reason === "사용자 머무름" ? "" : `${quote(reason)} 상황이고 `}사용자가 머무르고 있어 지금 청소에서 제외합니다.`,
       );
     } else {
       sentences.push(`${name} ${quote(reason)} 상황이라 지금 청소에서 제외합니다.`);

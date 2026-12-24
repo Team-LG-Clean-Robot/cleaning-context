@@ -22,7 +22,7 @@ export const DAY_KEYFRAMES: TimelineKeyframe[] = [
   kf("06:30", "sleep", "수면 중", "침실 제외, 주방과 거실은 저소음",
     { current_time: "06:30", sleep_time: SLEEP, user_location: "bedroom", active_events: ["pre_sleep_30min"] },
     {
-      bed_sensor: { value: 1, label: "재실 (수면)", active: true },
+      bed_sensor: { value: 1, label: "사용 중 (수면)", active: true },
       motion_sensor: { value: 0, label: "감지 없음", active: false },
       tv: { value: 0, label: "꺼짐", active: false },
       air_conditioner: { value: 22, label: "수면 모드 22°C", active: true },
@@ -45,7 +45,7 @@ export const DAY_KEYFRAMES: TimelineKeyframe[] = [
       air_conditioner: { value: 0, label: "꺼짐", active: false },
     },
   ),
-  kf("12:00", "package", "택배 알림 · 현관 센서 반응", "현관 우선 청소 전환",
+  kf("12:00", "package", "택배 알림 · 현관 센서 반응", "현관부터 청소",
     { current_time: "12:00", sleep_time: SLEEP, user_location: null, active_events: ["user_left", "package_delivery"] },
     {
       door_lock: { value: 1, label: "택배 알림", active: true },
@@ -70,7 +70,7 @@ export const DAY_KEYFRAMES: TimelineKeyframe[] = [
       humidity: { value: 55, label: "55% RH", active: true },
     },
   ),
-  kf("18:40", "cook-done", "요리 완료 · 인덕션 꺼짐", "주방 우선 청소 전환",
+  kf("18:40", "cook-done", "요리 완료 · 인덕션 꺼짐", "주방부터 청소",
     { current_time: "18:40", sleep_time: SLEEP, user_location: "living", active_events: ["cooking_done"] },
     {
       induction: { value: 0, label: "꺼짐 (2분 전)", active: true },
@@ -100,7 +100,7 @@ export const DAY_KEYFRAMES: TimelineKeyframe[] = [
   kf("22:30", "bedtime", "취침 준비 · 침대 감지", "침실 제외, 주방과 거실은 저소음",
     { current_time: "22:30", sleep_time: SLEEP, user_location: "bedroom", active_events: ["pre_sleep_30min"] },
     {
-      bed_sensor: { value: 1, label: "재실 (준비)", active: true },
+      bed_sensor: { value: 1, label: "사용 중 (준비)", active: true },
       motion_sensor: { value: 1, label: "침실 감지", active: true },
       air_conditioner: { value: 22, label: "수면 모드 22°C", active: true },
       tv: { value: 0, label: "꺼짐", active: false },
