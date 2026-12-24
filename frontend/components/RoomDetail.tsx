@@ -96,14 +96,14 @@ export function RoomDetail({ room, onClose }: Props) {
           return (
             <div className="space-y-2">
               <div className="text-[11px] uppercase tracking-wider text-text-muted font-semibold">
-                점수 구성 — Need × Opportunity
+                점수 내역
               </div>
               <div className="space-y-2">
-                <AxisBlock title="Need · 얼마나 더러운가" rows={needs} sum={needSum} />
-                <AxisBlock title="Opportunity · 지금 청소해도 되는가" rows={opps} sum={oppSum} />
+                <AxisBlock title="얼마나 더러운가" rows={needs} sum={needSum} />
+                <AxisBlock title="지금 청소해도 되는가" rows={opps} sum={oppSum} />
               </div>
               <div className="flex justify-between text-[13px] font-semibold border-t border-border-default pt-2">
-                <span>최종 (Need + Opportunity)</span>
+                <span>최종 점수 (두 점수의 합)</span>
                 <span className="font-mono">{room.final}</span>
               </div>
             </div>
@@ -113,7 +113,7 @@ export function RoomDetail({ room, onClose }: Props) {
         {/* 제외 사유 */}
         {room.exclusion_reason && (
           <div className="text-[12px] text-text-muted bg-surface-muted rounded-md p-2.5">
-            <span className="font-medium">제외 사유:</span> {room.exclusion_reason}
+            <span className="font-medium">{room.mode === "excluded" ? "제외 사유:" : "안내:"}</span> {room.mode === "quiet" ? "취침이 가까워 저소음 모드로 청소" : room.exclusion_reason}
           </div>
         )}
 

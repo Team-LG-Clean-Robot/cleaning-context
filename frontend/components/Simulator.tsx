@@ -86,7 +86,7 @@ function DecisionHero({
     return (
       <div className="flex h-full flex-col justify-center gap-2">
         <div className="text-[11px] uppercase tracking-[0.14em] text-gray-500 font-semibold">
-          현재 위치
+          지금 청소할 곳
         </div>
         <p className="text-[15px] text-text-muted leading-relaxed">
           맥락을 입력하면 청소 위치와 우선순위가 여기에 표시됩니다.
@@ -103,7 +103,7 @@ function DecisionHero({
     <div className="flex h-full flex-col">
       <div className="flex items-center gap-2">
         <span className="text-[11px] uppercase tracking-[0.14em] text-gray-500 font-semibold">
-          현재 위치
+          지금 청소할 곳
         </span>
         {active && (
           <span className="inline-flex items-center gap-1 text-[10px] font-medium text-text-muted">
@@ -203,8 +203,8 @@ function TimelineRail({
   }, [activeIndex]);
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between gap-2 mb-2 px-1">
-        <span className="text-[11px] uppercase tracking-[0.14em] text-gray-500 font-semibold">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 mb-2 px-1">
+        <span className="whitespace-nowrap text-[11px] uppercase tracking-[0.14em] text-gray-500 font-semibold">
           하루 흐름
         </span>
         <div className="flex gap-1">
@@ -213,7 +213,7 @@ function TimelineRail({
               key={s}
               type="button"
               onClick={() => onSpeedChange(s)}
-              className={`px-1.5 py-0.5 rounded text-[10px] font-medium border transition-colors ${
+              className={`whitespace-nowrap px-1.5 py-0.5 rounded text-[10px] font-medium border transition-colors ${
                 speed === s
                   ? "bg-accent-500 text-white border-accent-500"
                   : "bg-surface-base text-text-muted border-border-default hover:bg-border-default/40"
@@ -282,7 +282,7 @@ const BASE_RESPONSE: SimulateResponse = {
     }))
     .sort((a, b) => b.final - a.final),
   explanation:
-    "현재 입력된 생활 맥락이 없습니다. 공간별 기본 오염도 점수 순서로 청소 우선순위를 정합니다. 시나리오를 선택하면 맥락이 반영된 우선순위로 바뀝니다.",
+    "아직 고른 시나리오가 없어 방마다 정해 둔 기본 점수로 청소 순서를 정했습니다. 시나리오를 고르면 그 상황에 맞는 순서로 바뀝니다.",
   fallback: false,
   duration_ms: 0,
   inferred_events: [],
@@ -493,7 +493,7 @@ export function Simulator() {
     >
       {(
         [
-          { id: "pipeline", label: "파이프라인" },
+          { id: "pipeline", label: "처리 흐름" },
           { id: "preset", label: "시나리오 선택" },
           { id: "timeline", label: "하루 시뮬레이션" },
         ] as const
@@ -660,7 +660,7 @@ export function Simulator() {
             liveScores={liveScores}
           />
           <AskPanel
-            key={effectiveResponse?.scenario_id ?? "general"}
+            key={effectiveResponse.context_summary}
             response={effectiveResponse}
           />
         </div>

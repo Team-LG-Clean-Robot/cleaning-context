@@ -133,7 +133,7 @@ export function PipelinePanel({ response, scenarioId, events }: Props) {
       </div>
 
       {/* Step 1: 센서 입력 */}
-      <StepCard step={0} icon={<AntennaIcon className="w-4 h-4" />} title="센서 — 집 안 상황 감지" visible={visibleStep >= 0}>
+      <StepCard step={0} icon={<AntennaIcon className="w-4 h-4" />} title="센서: 집 안 상황 감지" visible={visibleStep >= 0}>
         <div className="flex flex-wrap gap-1.5">
           {activeSensors.length > 0 ? activeSensors.map((s) => (
             <Tag key={s.id} color="blue">
@@ -145,13 +145,13 @@ export function PipelinePanel({ response, scenarioId, events }: Props) {
         </div>
         {activeSensors.length > 0 && (
           <p className="text-[10px] text-text-muted mt-2">
-            도어락·인덕션·냉장고 등 센서 12종 중 {activeSensors.length}개가 신호를 보냄
+            도어락·인덕션·냉장고 등 센서 12종 중 {activeSensors.length}개가 신호를 보냅니다
           </p>
         )}
       </StepCard>
 
       {/* Step 2: ML 사용자 위치 추정 + 룰 맥락 (박주상 v3) */}
-      <StepCard step={1} icon={<ChipIcon className="w-4 h-4" />} title="추론 — 지금 무슨 상황인지 판별" visible={visibleStep >= 1}>
+      <StepCard step={1} icon={<ChipIcon className="w-4 h-4" />} title="추론: 지금 무슨 상황인지 판별" visible={visibleStep >= 1}>
         <div className="flex flex-wrap gap-1.5">
           {response.inferred_events.map((ev) => (
             <Tag key={ev.event_id} color={ev.source === "ml" ? "purple" : "blue"}>
@@ -171,20 +171,20 @@ export function PipelinePanel({ response, scenarioId, events }: Props) {
         <div className="relative flex justify-center">
           <span className="inline-flex items-center gap-1 bg-surface-base px-2 text-[10px] font-medium text-emerald-700 tracking-wider">
             <ShieldIcon className="w-3 h-3" />
-            여기까지 디바이스 안에서 처리 · 센서 원본은 나가지 않고 해석된 상황만 클라우드로
+            여기까지 기기 안에서 처리 · 센서 원본은 나가지 않고 판별한 상황만 클라우드로 보냄
           </span>
         </div>
       </div>
 
       {/* Step 3: 맥락 종합 */}
-      <StepCard step={2} icon={<GlobeIcon className="w-4 h-4" />} title="상황 요약 — 한 문장으로 정리" visible={visibleStep >= 2}>
+      <StepCard step={2} icon={<GlobeIcon className="w-4 h-4" />} title="상황 요약: 한 줄로 정리" visible={visibleStep >= 2}>
         <p className="text-[12px] text-text-default leading-relaxed">
           {response.context_summary}
         </p>
       </StepCard>
 
       {/* Step 4: 점수 계산 */}
-      <StepCard step={3} icon={<ChartIcon className="w-4 h-4" />} title="점수 계산 — 규칙대로 방별 우선순위" visible={visibleStep >= 3}>
+      <StepCard step={3} icon={<ChartIcon className="w-4 h-4" />} title="점수 계산: 규칙대로 방마다 점수 매기기" visible={visibleStep >= 3}>
         <div className="space-y-2">
           {sorted.map((r, i) => {
             const pct = Math.max(0, Math.min(100, (r.final / (topRoom?.final || 1)) * 100));
@@ -221,12 +221,12 @@ export function PipelinePanel({ response, scenarioId, events }: Props) {
           })}
         </div>
         <p className="text-[10px] text-text-muted mt-2">
-          기본 점수 + 상황별 가감 → 최종 점수 · 정해진 규칙대로 계산 (AI 개입 없음)
+          기본 점수에 상황별 점수를 더하고 빼서 정해진 규칙대로 계산합니다 (AI 개입 없음)
         </p>
       </StepCard>
 
       {/* Step 5: AI 설명 */}
-      <StepCard step={4} icon={<ChatIcon className="w-4 h-4" />} title="AI 설명 — 점수를 말로 풀이" visible={visibleStep >= 4}>
+      <StepCard step={4} icon={<ChatIcon className="w-4 h-4" />} title="AI 설명: 점수를 말로 풀이" visible={visibleStep >= 4}>
         <p className="text-[12px] text-text-default leading-relaxed">
           {response.explanation}
         </p>

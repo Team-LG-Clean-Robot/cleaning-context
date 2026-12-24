@@ -1,7 +1,7 @@
 [
   {
     "scenario_id": "__custom__",
-    "context_summary": "직접 입력 · 시각 06:30 · 취침예정 23:00",
+    "context_summary": "수면 중 · 시각 06:30 · 취침예정 23:00",
     "rooms": [
       {
         "room_id": "bathroom",
@@ -40,21 +40,6 @@
         "exclusion_reason": "취침 임박 — 저소음 모드"
       },
       {
-        "room_id": "entrance",
-        "base": 22,
-        "breakdown": [
-          {
-            "source": "base",
-            "label_ko": "기본 점수",
-            "delta": 22,
-            "axis": "need"
-          }
-        ],
-        "final": 22,
-        "mode": "normal",
-        "exclusion_reason": null
-      },
-      {
         "room_id": "living",
         "base": 20,
         "breakdown": [
@@ -74,6 +59,21 @@
         "final": 25,
         "mode": "quiet",
         "exclusion_reason": "취침 임박 — 저소음 모드"
+      },
+      {
+        "room_id": "entrance",
+        "base": 22,
+        "breakdown": [
+          {
+            "source": "base",
+            "label_ko": "기본 점수",
+            "delta": 22,
+            "axis": "need"
+          }
+        ],
+        "final": 22,
+        "mode": "normal",
+        "exclusion_reason": null
       },
       {
         "room_id": "bedroom",
@@ -99,7 +99,7 @@
           },
           {
             "source": "noise_sleep_extra",
-            "label_ko": "소음 민감도×취침 임박",
+            "label_ko": "취침 전 소음에 민감",
             "delta": -10,
             "axis": "opportunity"
           }
@@ -109,263 +109,20 @@
         "exclusion_reason": "취침 30분 이내 (-40)"
       }
     ],
-    "explanation": "AI 설명을 가져오지 못했습니다. 점수 근거는 아래 표를 참고하세요.",
-    "fallback": true,
-    "inferred_events": []
-  },
-  {
-    "scenario_id": "__custom__",
-    "context_summary": "직접 입력 · 시각 07:00 · 취침예정 23:00",
-    "rooms": [
+    "explanation": "사용자가 자고 있어 침실은 제외합니다. 소음에 덜 민감한 욕실부터 청소하고, 주방과 거실은 저소음 모드로 청소합니다.",
+    "fallback": false,
+    "inferred_events": [
       {
-        "room_id": "kitchen",
-        "base": 28,
-        "breakdown": [
-          {
-            "source": "base",
-            "label_ko": "기본 점수",
-            "delta": 28,
-            "axis": "need"
-          },
-          {
-            "source": "user_left",
-            "label_ko": "사용자 외출 중",
-            "delta": 5,
-            "axis": "need"
-          }
-        ],
-        "final": 33,
-        "mode": "normal",
-        "exclusion_reason": null
-      },
-      {
-        "room_id": "bedroom",
-        "base": 12,
-        "breakdown": [
-          {
-            "source": "base",
-            "label_ko": "기본 점수",
-            "delta": 12,
-            "axis": "need"
-          },
-          {
-            "source": "user_left",
-            "label_ko": "사용자 외출 중",
-            "delta": 25,
-            "axis": "need"
-          }
-        ],
-        "final": 37,
-        "mode": "normal",
-        "exclusion_reason": null
-      },
-      {
-        "room_id": "entrance",
-        "base": 22,
-        "breakdown": [
-          {
-            "source": "base",
-            "label_ko": "기본 점수",
-            "delta": 22,
-            "axis": "need"
-          },
-          {
-            "source": "user_left",
-            "label_ko": "사용자 외출 중",
-            "delta": 5,
-            "axis": "need"
-          }
-        ],
-        "final": 27,
-        "mode": "normal",
-        "exclusion_reason": null
-      },
-      {
-        "room_id": "living",
-        "base": 20,
-        "breakdown": [
-          {
-            "source": "base",
-            "label_ko": "기본 점수",
-            "delta": 20,
-            "axis": "need"
-          },
-          {
-            "source": "user_left",
-            "label_ko": "사용자 외출 중",
-            "delta": 5,
-            "axis": "need"
-          }
-        ],
-        "final": 25,
-        "mode": "normal",
-        "exclusion_reason": null
-      },
-      {
-        "room_id": "bathroom",
-        "base": 18,
-        "breakdown": [
-          {
-            "source": "base",
-            "label_ko": "기본 점수",
-            "delta": 18,
-            "axis": "need"
-          },
-          {
-            "source": "user_left",
-            "label_ko": "사용자 외출 중",
-            "delta": 5,
-            "axis": "need"
-          }
-        ],
-        "final": 23,
-        "mode": "normal",
-        "exclusion_reason": null
+        "event_id": "pre_sleep_2h",
+        "confidence": 0.6,
+        "source": "rule"
       }
-    ],
-    "explanation": "AI 설명을 가져오지 못했습니다. 점수 근거는 아래 표를 참고하세요.",
-    "fallback": true,
-    "inferred_events": []
+    ]
   },
   {
     "scenario_id": "__custom__",
-    "context_summary": "직접 입력 · 시각 08:30 · 취침예정 23:00",
+    "context_summary": "기상 · 침대 이탈 감지 · 시각 07:00 · 취침예정 23:00",
     "rooms": [
-      {
-        "room_id": "kitchen",
-        "base": 28,
-        "breakdown": [
-          {
-            "source": "base",
-            "label_ko": "기본 점수",
-            "delta": 28,
-            "axis": "need"
-          },
-          {
-            "source": "user_left",
-            "label_ko": "사용자 외출 중",
-            "delta": 5,
-            "axis": "need"
-          }
-        ],
-        "final": 33,
-        "mode": "normal",
-        "exclusion_reason": null
-      },
-      {
-        "room_id": "bedroom",
-        "base": 12,
-        "breakdown": [
-          {
-            "source": "base",
-            "label_ko": "기본 점수",
-            "delta": 12,
-            "axis": "need"
-          },
-          {
-            "source": "user_left",
-            "label_ko": "사용자 외출 중",
-            "delta": 25,
-            "axis": "need"
-          }
-        ],
-        "final": 37,
-        "mode": "normal",
-        "exclusion_reason": null
-      },
-      {
-        "room_id": "entrance",
-        "base": 22,
-        "breakdown": [
-          {
-            "source": "base",
-            "label_ko": "기본 점수",
-            "delta": 22,
-            "axis": "need"
-          },
-          {
-            "source": "user_left",
-            "label_ko": "사용자 외출 중",
-            "delta": 5,
-            "axis": "need"
-          }
-        ],
-        "final": 27,
-        "mode": "normal",
-        "exclusion_reason": null
-      },
-      {
-        "room_id": "living",
-        "base": 20,
-        "breakdown": [
-          {
-            "source": "base",
-            "label_ko": "기본 점수",
-            "delta": 20,
-            "axis": "need"
-          },
-          {
-            "source": "user_left",
-            "label_ko": "사용자 외출 중",
-            "delta": 5,
-            "axis": "need"
-          }
-        ],
-        "final": 25,
-        "mode": "normal",
-        "exclusion_reason": null
-      },
-      {
-        "room_id": "bathroom",
-        "base": 18,
-        "breakdown": [
-          {
-            "source": "base",
-            "label_ko": "기본 점수",
-            "delta": 18,
-            "axis": "need"
-          },
-          {
-            "source": "user_left",
-            "label_ko": "사용자 외출 중",
-            "delta": 5,
-            "axis": "need"
-          }
-        ],
-        "final": 23,
-        "mode": "normal",
-        "exclusion_reason": null
-      }
-    ],
-    "explanation": "AI 설명을 가져오지 못했습니다. 점수 근거는 아래 표를 참고하세요.",
-    "fallback": true,
-    "inferred_events": []
-  },
-  {
-    "scenario_id": "__custom__",
-    "context_summary": "직접 입력 · 시각 12:00 · 취침예정 23:00",
-    "rooms": [
-      {
-        "room_id": "entrance",
-        "base": 22,
-        "breakdown": [
-          {
-            "source": "base",
-            "label_ko": "기본 점수",
-            "delta": 22,
-            "axis": "need"
-          },
-          {
-            "source": "user_returned",
-            "label_ko": "사용자 귀가",
-            "delta": 15,
-            "axis": "need"
-          }
-        ],
-        "final": 37,
-        "mode": "normal",
-        "exclusion_reason": null
-      },
       {
         "room_id": "kitchen",
         "base": 28,
@@ -378,6 +135,36 @@
           }
         ],
         "final": 28,
+        "mode": "normal",
+        "exclusion_reason": null
+      },
+      {
+        "room_id": "entrance",
+        "base": 22,
+        "breakdown": [
+          {
+            "source": "base",
+            "label_ko": "기본 점수",
+            "delta": 22,
+            "axis": "need"
+          }
+        ],
+        "final": 22,
+        "mode": "normal",
+        "exclusion_reason": null
+      },
+      {
+        "room_id": "living",
+        "base": 20,
+        "breakdown": [
+          {
+            "source": "base",
+            "label_ko": "기본 점수",
+            "delta": 20,
+            "axis": "need"
+          }
+        ],
+        "final": 20,
         "mode": "normal",
         "exclusion_reason": null
       },
@@ -405,9 +192,279 @@
             "label_ko": "기본 점수",
             "delta": 12,
             "axis": "need"
+          },
+          {
+            "source": "user_occupancy",
+            "label_ko": "사용자 머무름",
+            "delta": -20,
+            "axis": "opportunity"
           }
         ],
-        "final": 12,
+        "final": -8,
+        "mode": "excluded",
+        "exclusion_reason": "사용자 머무름 (-20)"
+      }
+    ],
+    "explanation": "사용자가 아직 침실에 있어 침실은 제외합니다. 새로 더러워진 곳이 없어 평소 오염도가 가장 높은 주방부터 청소합니다.",
+    "fallback": false,
+    "inferred_events": []
+  },
+  {
+    "scenario_id": "__custom__",
+    "context_summary": "외출 · 문 잠김 감지 · 시각 08:00 · 취침예정 23:00",
+    "rooms": [
+      {
+        "room_id": "bedroom",
+        "base": 12,
+        "breakdown": [
+          {
+            "source": "base",
+            "label_ko": "기본 점수",
+            "delta": 12,
+            "axis": "need"
+          },
+          {
+            "source": "user_left",
+            "label_ko": "사용자 외출 중",
+            "delta": 25,
+            "axis": "need"
+          }
+        ],
+        "final": 37,
+        "mode": "normal",
+        "exclusion_reason": null
+      },
+      {
+        "room_id": "kitchen",
+        "base": 28,
+        "breakdown": [
+          {
+            "source": "base",
+            "label_ko": "기본 점수",
+            "delta": 28,
+            "axis": "need"
+          },
+          {
+            "source": "user_left",
+            "label_ko": "사용자 외출 중",
+            "delta": 5,
+            "axis": "need"
+          }
+        ],
+        "final": 33,
+        "mode": "normal",
+        "exclusion_reason": null
+      },
+      {
+        "room_id": "entrance",
+        "base": 22,
+        "breakdown": [
+          {
+            "source": "base",
+            "label_ko": "기본 점수",
+            "delta": 22,
+            "axis": "need"
+          },
+          {
+            "source": "user_left",
+            "label_ko": "사용자 외출 중",
+            "delta": 5,
+            "axis": "need"
+          }
+        ],
+        "final": 27,
+        "mode": "normal",
+        "exclusion_reason": null
+      },
+      {
+        "room_id": "living",
+        "base": 20,
+        "breakdown": [
+          {
+            "source": "base",
+            "label_ko": "기본 점수",
+            "delta": 20,
+            "axis": "need"
+          },
+          {
+            "source": "user_left",
+            "label_ko": "사용자 외출 중",
+            "delta": 5,
+            "axis": "need"
+          }
+        ],
+        "final": 25,
+        "mode": "normal",
+        "exclusion_reason": null
+      },
+      {
+        "room_id": "bathroom",
+        "base": 18,
+        "breakdown": [
+          {
+            "source": "base",
+            "label_ko": "기본 점수",
+            "delta": 18,
+            "axis": "need"
+          },
+          {
+            "source": "user_left",
+            "label_ko": "사용자 외출 중",
+            "delta": 5,
+            "axis": "need"
+          }
+        ],
+        "final": 23,
+        "mode": "normal",
+        "exclusion_reason": null
+      }
+    ],
+    "explanation": "사용자가 외출해 모든 방을 방해 없이 청소할 수 있습니다. 집이 비었을 때 우선순위가 가장 많이 오르는 침실부터 청소합니다.",
+    "fallback": false,
+    "inferred_events": []
+  },
+  {
+    "scenario_id": "__custom__",
+    "context_summary": "택배 알림 · 현관 센서 반응 · 시각 12:00 · 취침예정 23:00",
+    "rooms": [
+      {
+        "room_id": "entrance",
+        "base": 22,
+        "breakdown": [
+          {
+            "source": "base",
+            "label_ko": "기본 점수",
+            "delta": 22,
+            "axis": "need"
+          },
+          {
+            "source": "user_left",
+            "label_ko": "사용자 외출 중",
+            "delta": 5,
+            "axis": "need"
+          },
+          {
+            "source": "package_delivery",
+            "label_ko": "택배 도착",
+            "delta": 35,
+            "axis": "need"
+          }
+        ],
+        "final": 62,
+        "mode": "normal",
+        "exclusion_reason": null
+      },
+      {
+        "room_id": "bedroom",
+        "base": 12,
+        "breakdown": [
+          {
+            "source": "base",
+            "label_ko": "기본 점수",
+            "delta": 12,
+            "axis": "need"
+          },
+          {
+            "source": "user_left",
+            "label_ko": "사용자 외출 중",
+            "delta": 25,
+            "axis": "need"
+          }
+        ],
+        "final": 37,
+        "mode": "normal",
+        "exclusion_reason": null
+      },
+      {
+        "room_id": "living",
+        "base": 20,
+        "breakdown": [
+          {
+            "source": "base",
+            "label_ko": "기본 점수",
+            "delta": 20,
+            "axis": "need"
+          },
+          {
+            "source": "user_left",
+            "label_ko": "사용자 외출 중",
+            "delta": 5,
+            "axis": "need"
+          },
+          {
+            "source": "package_delivery",
+            "label_ko": "택배 도착",
+            "delta": 10,
+            "axis": "need"
+          }
+        ],
+        "final": 35,
+        "mode": "normal",
+        "exclusion_reason": null
+      },
+      {
+        "room_id": "kitchen",
+        "base": 28,
+        "breakdown": [
+          {
+            "source": "base",
+            "label_ko": "기본 점수",
+            "delta": 28,
+            "axis": "need"
+          },
+          {
+            "source": "user_left",
+            "label_ko": "사용자 외출 중",
+            "delta": 5,
+            "axis": "need"
+          }
+        ],
+        "final": 33,
+        "mode": "normal",
+        "exclusion_reason": null
+      },
+      {
+        "room_id": "bathroom",
+        "base": 18,
+        "breakdown": [
+          {
+            "source": "base",
+            "label_ko": "기본 점수",
+            "delta": 18,
+            "axis": "need"
+          },
+          {
+            "source": "user_left",
+            "label_ko": "사용자 외출 중",
+            "delta": 5,
+            "axis": "need"
+          }
+        ],
+        "final": 23,
+        "mode": "normal",
+        "exclusion_reason": null
+      }
+    ],
+    "explanation": "집이 비어 있는 동안 택배가 도착해 현관의 우선순위가 가장 높아졌습니다. 현관을 먼저 청소하고 침실과 거실로 이어 갑니다.",
+    "fallback": false,
+    "inferred_events": []
+  },
+  {
+    "scenario_id": "__custom__",
+    "context_summary": "귀가 · 문 열림 감지 · 시각 17:30 · 취침예정 23:00",
+    "rooms": [
+      {
+        "room_id": "kitchen",
+        "base": 28,
+        "breakdown": [
+          {
+            "source": "base",
+            "label_ko": "기본 점수",
+            "delta": 28,
+            "axis": "need"
+          }
+        ],
+        "final": 28,
         "mode": "normal",
         "exclusion_reason": null
       },
@@ -426,6 +483,42 @@
             "label_ko": "사용자 귀가",
             "delta": 5,
             "axis": "need"
+          }
+        ],
+        "final": 25,
+        "mode": "normal",
+        "exclusion_reason": null
+      },
+      {
+        "room_id": "bathroom",
+        "base": 18,
+        "breakdown": [
+          {
+            "source": "base",
+            "label_ko": "기본 점수",
+            "delta": 18,
+            "axis": "need"
+          }
+        ],
+        "final": 18,
+        "mode": "normal",
+        "exclusion_reason": null
+      },
+      {
+        "room_id": "entrance",
+        "base": 22,
+        "breakdown": [
+          {
+            "source": "base",
+            "label_ko": "기본 점수",
+            "delta": 22,
+            "axis": "need"
+          },
+          {
+            "source": "user_returned",
+            "label_ko": "사용자 귀가",
+            "delta": 15,
+            "axis": "need"
           },
           {
             "source": "user_occupancy",
@@ -434,18 +527,33 @@
             "axis": "opportunity"
           }
         ],
-        "final": 5,
+        "final": 17,
         "mode": "delayed",
         "exclusion_reason": "30분 후 재시도"
+      },
+      {
+        "room_id": "bedroom",
+        "base": 12,
+        "breakdown": [
+          {
+            "source": "base",
+            "label_ko": "기본 점수",
+            "delta": 12,
+            "axis": "need"
+          }
+        ],
+        "final": 12,
+        "mode": "normal",
+        "exclusion_reason": null
       }
     ],
-    "explanation": "AI 설명을 가져오지 못했습니다. 점수 근거는 아래 표를 참고하세요.",
-    "fallback": true,
+    "explanation": "사용자가 막 들어와 현관이 더러워졌지만, 아직 현관에 있어 30분 뒤에 다시 시도합니다. 그동안 평소 오염도가 가장 높은 주방부터 청소합니다.",
+    "fallback": false,
     "inferred_events": []
   },
   {
     "scenario_id": "__custom__",
-    "context_summary": "직접 입력 · 시각 13:30 · 취침예정 23:00",
+    "context_summary": "요리 시작 · 인덕션 가동 · 시각 18:00 · 취침예정 23:00",
     "rooms": [
       {
         "room_id": "living",
@@ -559,13 +667,19 @@
         "exclusion_reason": "요리 진행 중 (-40)"
       }
     ],
-    "explanation": "AI 설명을 가져오지 못했습니다. 점수 근거는 아래 표를 참고하세요.",
-    "fallback": true,
-    "inferred_events": []
+    "explanation": "사용자가 주방에서 요리하고 있어 주방은 제외합니다. 그동안 요리의 영향을 받는 거실부터 청소하고, 현관과 욕실, 침실로 이어 갑니다.",
+    "fallback": false,
+    "inferred_events": [
+      {
+        "event_id": "cooking_active",
+        "confidence": 0.9,
+        "source": "rule"
+      }
+    ]
   },
   {
     "scenario_id": "__custom__",
-    "context_summary": "직접 입력 · 시각 14:00 · 취침예정 23:00",
+    "context_summary": "요리 완료 · 인덕션 꺼짐 · 시각 18:40 · 취침예정 23:00",
     "rooms": [
       {
         "room_id": "kitchen",
@@ -661,35 +775,20 @@
         "exclusion_reason": "30분 후 재시도"
       }
     ],
-    "explanation": "AI 설명을 가져오지 못했습니다. 점수 근거는 아래 표를 참고하세요.",
-    "fallback": true,
-    "inferred_events": []
+    "explanation": "요리가 막 끝나 주방이 가장 더러울 때입니다. 그래서 주방부터 청소합니다. 거실은 사용자가 머무르고 있어 30분 뒤에 다시 시도합니다.",
+    "fallback": false,
+    "inferred_events": [
+      {
+        "event_id": "cooking_done",
+        "confidence": 0.9,
+        "source": "rule"
+      }
+    ]
   },
   {
     "scenario_id": "__custom__",
-    "context_summary": "직접 입력 · 시각 17:00 · 취침예정 23:00",
+    "context_summary": "비 시작 + TV 시청 · 시각 20:30 · 취침예정 23:00",
     "rooms": [
-      {
-        "room_id": "living",
-        "base": 20,
-        "breakdown": [
-          {
-            "source": "base",
-            "label_ko": "기본 점수",
-            "delta": 20,
-            "axis": "need"
-          },
-          {
-            "source": "guest_arriving_2h",
-            "label_ko": "손님 방문 임박",
-            "delta": 30,
-            "axis": "opportunity"
-          }
-        ],
-        "final": 50,
-        "mode": "normal",
-        "exclusion_reason": null
-      },
       {
         "room_id": "entrance",
         "base": 22,
@@ -701,13 +800,13 @@
             "axis": "need"
           },
           {
-            "source": "guest_arriving_2h",
-            "label_ko": "손님 방문 임박",
-            "delta": 15,
-            "axis": "opportunity"
+            "source": "rain",
+            "label_ko": "비",
+            "delta": 25,
+            "axis": "need"
           }
         ],
-        "final": 37,
+        "final": 47,
         "mode": "normal",
         "exclusion_reason": null
       },
@@ -722,94 +821,13 @@
             "axis": "need"
           },
           {
-            "source": "guest_arriving_2h",
-            "label_ko": "손님 방문 임박",
-            "delta": 10,
-            "axis": "opportunity"
-          }
-        ],
-        "final": 38,
-        "mode": "normal",
-        "exclusion_reason": null
-      },
-      {
-        "room_id": "bathroom",
-        "base": 18,
-        "breakdown": [
-          {
-            "source": "base",
-            "label_ko": "기본 점수",
-            "delta": 18,
+            "source": "tv_watching",
+            "label_ko": "TV 시청 중",
+            "delta": 5,
             "axis": "need"
-          },
-          {
-            "source": "guest_arriving_2h",
-            "label_ko": "손님 방문 임박",
-            "delta": 15,
-            "axis": "opportunity"
           }
         ],
         "final": 33,
-        "mode": "normal",
-        "exclusion_reason": null
-      },
-      {
-        "room_id": "bedroom",
-        "base": 12,
-        "breakdown": [
-          {
-            "source": "base",
-            "label_ko": "기본 점수",
-            "delta": 12,
-            "axis": "need"
-          },
-          {
-            "source": "guest_arriving_2h",
-            "label_ko": "손님 방문 임박",
-            "delta": -5,
-            "axis": "opportunity"
-          }
-        ],
-        "final": 7,
-        "mode": "normal",
-        "exclusion_reason": null
-      }
-    ],
-    "explanation": "AI 설명을 가져오지 못했습니다. 점수 근거는 아래 표를 참고하세요.",
-    "fallback": true,
-    "inferred_events": []
-  },
-  {
-    "scenario_id": "__custom__",
-    "context_summary": "직접 입력 · 시각 19:00 · 취침예정 23:00",
-    "rooms": [
-      {
-        "room_id": "kitchen",
-        "base": 28,
-        "breakdown": [
-          {
-            "source": "base",
-            "label_ko": "기본 점수",
-            "delta": 28,
-            "axis": "need"
-          }
-        ],
-        "final": 28,
-        "mode": "normal",
-        "exclusion_reason": null
-      },
-      {
-        "room_id": "entrance",
-        "base": 22,
-        "breakdown": [
-          {
-            "source": "base",
-            "label_ko": "기본 점수",
-            "delta": 22,
-            "axis": "need"
-          }
-        ],
-        "final": 22,
         "mode": "normal",
         "exclusion_reason": null
       },
@@ -854,24 +872,42 @@
             "axis": "need"
           },
           {
+            "source": "rain",
+            "label_ko": "비",
+            "delta": 5,
+            "axis": "need"
+          },
+          {
+            "source": "tv_watching",
+            "label_ko": "TV 시청 중",
+            "delta": -20,
+            "axis": "need"
+          },
+          {
             "source": "user_occupancy",
             "label_ko": "사용자 머무름",
             "delta": -20,
             "axis": "opportunity"
           }
         ],
-        "final": 0,
-        "mode": "normal",
-        "exclusion_reason": null
+        "final": -15,
+        "mode": "excluded",
+        "exclusion_reason": "TV 시청 중 (-20)"
       }
     ],
-    "explanation": "AI 설명을 가져오지 못했습니다. 점수 근거는 아래 표를 참고하세요.",
-    "fallback": true,
-    "inferred_events": []
+    "explanation": "비가 내려 더러워지기 쉬운 현관부터 청소합니다. 거실은 사용자가 TV를 보고 있어 제외합니다.",
+    "fallback": false,
+    "inferred_events": [
+      {
+        "event_id": "rain",
+        "confidence": 1.0,
+        "source": "rule"
+      }
+    ]
   },
   {
     "scenario_id": "__custom__",
-    "context_summary": "직접 입력 · 시각 21:30 · 취침예정 23:00",
+    "context_summary": "샤워 직후 · 습도 급등 · 시각 22:00 · 취침예정 23:00",
     "rooms": [
       {
         "room_id": "kitchen",
@@ -885,36 +921,6 @@
           }
         ],
         "final": 28,
-        "mode": "normal",
-        "exclusion_reason": null
-      },
-      {
-        "room_id": "entrance",
-        "base": 22,
-        "breakdown": [
-          {
-            "source": "base",
-            "label_ko": "기본 점수",
-            "delta": 22,
-            "axis": "need"
-          }
-        ],
-        "final": 22,
-        "mode": "normal",
-        "exclusion_reason": null
-      },
-      {
-        "room_id": "bathroom",
-        "base": 18,
-        "breakdown": [
-          {
-            "source": "base",
-            "label_ko": "기본 점수",
-            "delta": 18,
-            "axis": "need"
-          }
-        ],
-        "final": 18,
         "mode": "normal",
         "exclusion_reason": null
       },
@@ -933,6 +939,27 @@
             "label_ko": "취침 2시간 이내",
             "delta": 5,
             "axis": "opportunity"
+          }
+        ],
+        "final": 25,
+        "mode": "normal",
+        "exclusion_reason": null
+      },
+      {
+        "room_id": "bathroom",
+        "base": 18,
+        "breakdown": [
+          {
+            "source": "base",
+            "label_ko": "기본 점수",
+            "delta": 18,
+            "axis": "need"
+          },
+          {
+            "source": "recent_shower",
+            "label_ko": "샤워 직후",
+            "delta": 25,
+            "axis": "need"
           },
           {
             "source": "user_occupancy",
@@ -941,9 +968,24 @@
             "axis": "opportunity"
           }
         ],
-        "final": 5,
+        "final": 23,
         "mode": "delayed",
         "exclusion_reason": "30분 후 재시도"
+      },
+      {
+        "room_id": "entrance",
+        "base": 22,
+        "breakdown": [
+          {
+            "source": "base",
+            "label_ko": "기본 점수",
+            "delta": 22,
+            "axis": "need"
+          }
+        ],
+        "final": 22,
+        "mode": "normal",
+        "exclusion_reason": null
       },
       {
         "room_id": "bedroom",
@@ -967,13 +1009,13 @@
         "exclusion_reason": "취침 2시간 이내 (-20)"
       }
     ],
-    "explanation": "AI 설명을 가져오지 못했습니다. 점수 근거는 아래 표를 참고하세요.",
-    "fallback": true,
+    "explanation": "욕실은 샤워 직후라 청소할 때가 됐지만, 사용자가 아직 있어 30분 뒤에 다시 시도합니다. 침실은 취침이 두 시간 안으로 다가와 제외하고, 주방부터 청소합니다.",
+    "fallback": false,
     "inferred_events": []
   },
   {
     "scenario_id": "__custom__",
-    "context_summary": "직접 입력 · 시각 22:50 · 취침예정 23:00",
+    "context_summary": "취침 준비 · 침대 감지 · 시각 22:30 · 취침예정 23:00",
     "rooms": [
       {
         "room_id": "bathroom",
@@ -1012,21 +1054,6 @@
         "exclusion_reason": "취침 임박 — 저소음 모드"
       },
       {
-        "room_id": "entrance",
-        "base": 22,
-        "breakdown": [
-          {
-            "source": "base",
-            "label_ko": "기본 점수",
-            "delta": 22,
-            "axis": "need"
-          }
-        ],
-        "final": 22,
-        "mode": "normal",
-        "exclusion_reason": null
-      },
-      {
         "room_id": "living",
         "base": 20,
         "breakdown": [
@@ -1046,6 +1073,21 @@
         "final": 25,
         "mode": "quiet",
         "exclusion_reason": "취침 임박 — 저소음 모드"
+      },
+      {
+        "room_id": "entrance",
+        "base": 22,
+        "breakdown": [
+          {
+            "source": "base",
+            "label_ko": "기본 점수",
+            "delta": 22,
+            "axis": "need"
+          }
+        ],
+        "final": 22,
+        "mode": "normal",
+        "exclusion_reason": null
       },
       {
         "room_id": "bedroom",
@@ -1071,7 +1113,7 @@
           },
           {
             "source": "noise_sleep_extra",
-            "label_ko": "소음 민감도×취침 임박",
+            "label_ko": "취침 전 소음에 민감",
             "delta": -10,
             "axis": "opportunity"
           }
@@ -1081,8 +1123,19 @@
         "exclusion_reason": "취침 30분 이내 (-40)"
       }
     ],
-    "explanation": "AI 설명을 가져오지 못했습니다. 점수 근거는 아래 표를 참고하세요.",
-    "fallback": true,
-    "inferred_events": []
+    "explanation": "취침이 30분 안으로 다가왔고 사용자가 있어 침실은 제외합니다. 소음에 덜 민감한 욕실부터 청소하고, 주방과 거실은 저소음 모드로 청소합니다.",
+    "fallback": false,
+    "inferred_events": [
+      {
+        "event_id": "pre_sleep_30min",
+        "confidence": 0.9,
+        "source": "rule"
+      },
+      {
+        "event_id": "pre_sleep_2h",
+        "confidence": 0.6,
+        "source": "rule"
+      }
+    ]
   }
 ]

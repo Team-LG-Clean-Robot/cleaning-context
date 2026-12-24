@@ -33,7 +33,7 @@ export function ScoringRulebook({ onClose }: Props) {
           <div>
             <h3 className="text-[18px] font-bold text-text-default">점수 설명서</h3>
             <p className="text-[12px] text-text-muted mt-0.5">
-              각 항목의 점수가 어떻게 결정되는가
+              항목마다 점수를 정한 방법
             </p>
           </div>
           <button
@@ -46,68 +46,68 @@ export function ScoringRulebook({ onClose }: Props) {
         </div>
 
         {/* 1. 한 줄 산식 */}
-        <Section title="1. 한 줄 산식">
+        <Section title="1. 계산식">
           <div className="bg-surface-muted border border-border-default rounded-md p-3 font-mono text-[13px] text-text-default leading-relaxed">
-            final = <strong>Need</strong> (얼마나 더러운가) + <strong>Opportunity</strong> (지금 청소해도 되는가)
+            최종 점수 = <strong>얼마나 더러운가</strong> + <strong>지금 청소해도 되는가</strong>
           </div>
         </Section>
 
         {/* 2. Base score */}
-        <Section title="2. Base score — 방 자체의 청소 우선도">
+        <Section title="2. 방마다 정해 둔 기본 점수">
           <Table
             headers={["방", "점수", "근거"]}
             rows={[
-              ["주방", "28", "위생 민감 + 조리 오염 잦음 — 최상위"],
-              ["현관", "22", "외부 출입 통로 — 흙·물기 유입 쉬움"],
-              ["거실", "20", "가족 공용 공간 — 일상 활동 집중"],
-              ["욕실", "18", "습기·물때 — 정기 관리 필요"],
-              ["침실", "12", "정적 공간 — 먼지 누적 느림"],
+              ["주방", "28", "위생이 중요하고 요리로 자주 더러워져 가장 높음"],
+              ["현관", "22", "밖에서 드나드는 곳이라 흙과 물기가 들어오기 쉬움"],
+              ["거실", "20", "가족이 함께 쓰고 주로 생활하는 곳"],
+              ["욕실", "18", "습기와 물때가 생겨 정기적으로 청소해야 함"],
+              ["침실", "12", "움직임이 적어 먼지가 천천히 쌓임"],
             ]}
           />
         </Section>
 
         {/* 3. Need 이벤트 */}
-        <Section title="3. Need 측 이벤트 — 방을 더럽게 하는 신호">
+        <Section title="3. 「얼마나 더러운가」에 반영하는 상황">
           <Table
-            headers={["이벤트", "영향 방 · delta", "근거"]}
+            headers={["상황", "방별 점수", "근거"]}
             rows={[
-              ["rain", "현관 +25 / 거실 +5", "비 묻은 신발·우산 — 현관 직접, 거실 부수"],
-              ["user_returned", "현관 +15 / 거실 +5", "외부에서 방금 진입"],
-              ["cooking_done", "주방 +35 / 거실 +5", "요리 직후 음식 부스러기·기름"],
-              ["cooking_active", "주방 −40 / 거실 +15", "조리 중 — 주방 회피, 동선 거실로"],
-              ["recent_shower", "욕실 +25", "습기·머리카락 직접"],
-              ["package_delivery", "현관 +35 / 거실 +10", "배송 출입 — 현관 동선 오염"],
+              ["비", "현관 +25 / 거실 +5", "젖은 신발과 우산으로 현관이 더러워지고 거실도 조금 영향을 받음"],
+              ["사용자 귀가", "현관 +15 / 거실 +5", "밖에서 방금 들어옴"],
+              ["요리 완료", "주방 +35 / 거실 +5", "요리 직후 음식 부스러기·기름"],
+              ["요리 진행 중", "주방 −40 / 거실 +15", "요리하는 동안 주방은 빼고 거실부터 청소"],
+              ["샤워 직후", "욕실 +25", "습기와 머리카락이 남음"],
+              ["택배 도착", "현관 +35 / 거실 +10", "택배를 받느라 드나들어 현관이 더러워짐"],
             ]}
           />
         </Section>
 
         {/* 4. Opportunity 신호 */}
-        <Section title="4. Opportunity 측 신호 — 시점 적합성">
+        <Section title="4. 「지금 청소해도 되는가」에 반영하는 상황">
           <Table
-            headers={["신호", "영향", "근거"]}
+            headers={["상황", "방별 점수", "근거"]}
             rows={[
-              ["guest_arriving_2h", "거실 +30 / 현관 +15 / 욕실 +15 / 침실 −5", "캘린더 — 사전 정리 invitation, 침실은 비공개"],
-              ["pre_sleep_30min", "침실 −40 / 욕실 +15", "취침 임박 — 침실 소음 회피"],
-              ["pre_sleep_2h", "침실 −20 / 거실 +5", "취침 전 거실 정리는 권장"],
-              ["user_occupancy", "사용자 위치 방 −20", "사용자 위치 추정 → 방해 회피 (지연)"],
-              ["noise_sleep_extra", "−10 (조건부)", "취침 임박 + 소음 민감 방(침실)"],
+              ["손님 방문 임박", "거실 +30 / 현관 +15 / 욕실 +15 / 침실 −5", "캘린더 일정을 보고 손님이 오기 전에 정리, 침실은 손님에게 보이지 않는 곳"],
+              ["취침 30분 이내", "침실 −40 / 욕실 +15", "곧 잘 시간이라 침실에서 소음을 내지 않음"],
+              ["취침 2시간 이내", "침실 −20 / 거실 +5", "잠들기 전에 거실을 정리해 두는 편이 좋음"],
+              ["사용자 머무름", "사용자가 있는 방 −20", "사용자가 있다고 추정한 방은 방해하지 않도록 나중에 청소"],
+              ["취침 전 소음에 민감", "침실 −10", "취침 30분 이내이고 소음에 민감한 방일 때 더 뺌"],
             ]}
           />
         </Section>
 
         {/* 5. 값 결정 원리 */}
-        <Section title="5. 값 결정 원리">
+        <Section title="5. 점수 크기를 정한 기준">
           <ul className="text-[13px] text-text-default leading-relaxed space-y-1.5 pl-4 list-disc marker:text-text-muted">
-            <li>강한 신호 (cooking_done, pre_sleep_30min): <strong>30~40</strong> — base_score 단위와 동급</li>
-            <li>약한·부수 신호 (rain 거실, user_returned 거실): <strong>5~15</strong></li>
-            <li>modifier (user_occupancy, noise_sleep): <strong>−10 ~ −20</strong></li>
+            <li>영향이 큰 상황(요리 완료, 취침 30분 이내): <strong>30~40</strong>점, 기본 점수와 비슷한 크기</li>
+            <li>영향이 작은 상황(비 오는 날과 귀가 때의 거실): <strong>5~15</strong>점</li>
+            <li>따로 더 빼는 점수(사용자 머무름, 취침 전 소음에 민감): <strong>−10 ~ −20</strong>점</li>
           </ul>
         </Section>
 
         {/* 6. 확장성 */}
-        <Section title="6. 확장성 — 30분 내 새 이벤트 추가">
+        <Section title="6. 새 상황은 30분 안에 추가">
           <p className="text-[13px] text-text-default leading-relaxed">
-            모든 점수 값은 코드가 아닌 JSON 데이터 파일에 격리됩니다 (
+            점수는 모두 코드와 분리된 JSON 파일에 적혀 있습니다 (
             <code className="font-mono text-[12px] px-1 py-0.5 bg-surface-muted border border-border-default rounded">
               rooms.json
             </code>
@@ -119,7 +119,7 @@ export function ScoringRulebook({ onClose }: Props) {
             <code className="font-mono text-[12px] px-1 py-0.5 bg-surface-muted border border-border-default rounded">
               scoring_rules.json
             </code>
-            ). 새로운 IoT 이벤트나 가전을 추가해도 코드 분기 없이 데이터만 수정해서 반영 — 학습 기간 단축·튜닝 비용 최소화가 KPI.
+            ). 새로운 상황이나 가전을 추가할 때 코드는 그대로 두고 데이터만 고치면 됩니다. 학습 기간과 조정 비용을 줄이는 것이 목표입니다.
           </p>
         </Section>
 

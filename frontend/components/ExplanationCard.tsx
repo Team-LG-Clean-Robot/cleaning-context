@@ -75,15 +75,7 @@ export function ExplanationCard({
         aria-hidden
       />
       <div className="pl-3 space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-[16px] font-semibold">AI 설명</h2>
-          {response.fallback && (
-            <span className="text-[11px] font-medium px-2 py-0.5 rounded
-                             bg-surface-muted text-text-muted border border-border-default">
-              폴백 모드
-            </span>
-          )}
-        </div>
+        <h2 className="text-[16px] font-semibold">AI 설명</h2>
         <p className="text-[14px] leading-[1.7] text-text-default whitespace-pre-wrap">
           {response.explanation || "(설명 없음)"}
         </p>
@@ -100,16 +92,16 @@ export function ExplanationCard({
                            border border-border-default rounded-lg px-4 py-2
                            text-[13px] font-medium inline-flex items-center gap-1 select-none"
               >
-                왜 {ROOM_LABEL[top.room_id]}?
+                {ROOM_LABEL[top.room_id]}을 청소하는 이유
                 <span className="text-gray-500 group-open:hidden">▾</span>
                 <span className="text-gray-500 hidden group-open:inline">▴</span>
               </summary>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2.5">
-                <BreakdownAxis title="Need · 얼마나 더러운가" rows={needs} sum={needSum} />
-                <BreakdownAxis title="Opportunity · 지금 청소해도 되는가" rows={opps} sum={oppSum} />
+                <BreakdownAxis title="얼마나 더러운가" rows={needs} sum={needSum} />
+                <BreakdownAxis title="지금 청소해도 되는가" rows={opps} sum={oppSum} />
               </div>
               <div className="flex justify-between items-baseline mt-2.5 pt-2 border-t border-border-default text-[12px] font-semibold">
-                <span>최종 (Need + Opportunity)</span>
+                <span>최종 점수 (두 점수의 합)</span>
                 <span className="font-mono text-text-default">{top.final}</span>
               </div>
             </details>
@@ -123,7 +115,7 @@ export function ExplanationCard({
                          border border-border-default rounded-lg px-4 py-2
                          text-[13px] font-medium inline-flex items-center gap-1 select-none"
             >
-              왜 {excluded.length}개 공간을 제외?
+              {excluded.length}곳을 제외한 이유
               <span className="text-gray-500 group-open:hidden">▾</span>
               <span className="text-gray-500 hidden group-open:inline">▴</span>
             </summary>
@@ -147,7 +139,7 @@ export function ExplanationCard({
                          border border-border-default rounded-lg px-4 py-2
                          text-[13px] font-medium inline-flex items-center gap-1 select-none"
             >
-              센서 → 이벤트 추론 결과
+              센서 신호로 추론한 상황
               <span className="text-gray-500 group-open:hidden">▾</span>
               <span className="text-gray-500 hidden group-open:inline">▴</span>
             </summary>
@@ -159,7 +151,7 @@ export function ExplanationCard({
                       ? "text-blue-700 bg-blue-50 border-blue-200"
                       : "text-purple-700 bg-purple-50 border-purple-200"
                   }`}>
-                    {ev.source === "rule" ? "Rule" : "ML"}
+                    {ev.source === "rule" ? "규칙" : "AI"}
                   </span>
                   <span className="text-text-default font-medium">
                     {EVENT_LABEL[ev.event_id] ?? ev.event_id}
@@ -180,12 +172,6 @@ export function ExplanationCard({
             </div>
           </details>
         )}
-
-        <div className="flex items-center justify-end gap-2 pt-2 border-t border-border-default text-[10px]">
-          <span className="text-gray-500">
-            응답 시간 {response.duration_ms}ms · {response.context_summary}
-          </span>
-        </div>
       </div>
     </section>
   );
