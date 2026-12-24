@@ -81,7 +81,7 @@
   },
   {
     "id": "weather_api",
-    "name_ko": "날씨 API",
+    "name_ko": "날씨",
     "room_id": "external",
     "schema": {"condition": "clear|rain|snow|cloud", "intensity": "0-10", "last_1h_rain_mm": "float", "ts": "iso8601"},
     "vendors": ["기상청", "OpenWeather"],

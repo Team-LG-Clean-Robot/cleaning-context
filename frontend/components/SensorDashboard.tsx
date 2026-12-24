@@ -108,13 +108,13 @@ export function SensorDashboard({ scenarioId, overrideSensors }: Props) {
   const activeCount = sensors.filter((s) => s.active).length;
 
   return (
-    <section aria-label="IoT 센서 대시보드">
+    <section aria-label="센서와 기기 상태">
       <div className="flex items-center justify-between mb-3">
         <h2 className="text-[13px] font-semibold text-text-default uppercase tracking-wider">
-          IoT 센서 모니터링
+          센서와 기기 상태
         </h2>
         <span className="text-[11px] text-text-muted">
-          활성 {activeCount}/12
+          켜짐 {activeCount}/12
         </span>
       </div>
       <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2">
