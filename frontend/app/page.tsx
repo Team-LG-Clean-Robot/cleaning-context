@@ -1,11 +1,22 @@
-import { DashboardHeader } from "@/components/DashboardHeader";
-import { Simulator } from "@/components/Simulator";
+import { DayStrip } from "@/components/landing/DayStrip";
+import { Hero } from "@/components/landing/Hero";
+import { How } from "@/components/landing/How";
+import { Made } from "@/components/landing/Made";
+import { Privacy } from "@/components/landing/Privacy";
+import { SiteFooter } from "@/components/SiteHeader";
+import "./landing.css";
 
 export default function Page() {
   return (
-    <main className="max-w-[1440px] mx-auto px-8 py-8 space-y-6">
-      <DashboardHeader />
-      <Simulator />
+    <main>
+      <Hero />
+      <DayStrip />
+      <How />
+      <Privacy />
+      <Made />
+      <div className="mood" data-light="morning">
+        <SiteFooter />
+      </div>
     </main>
   );
 }

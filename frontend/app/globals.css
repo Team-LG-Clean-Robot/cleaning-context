@@ -1,24 +1,8 @@
 @import "tailwindcss";
-@import "./theme.generated.css";
-
-@theme {
-  --font-sans: "Pretendard Variable", Pretendard, -apple-system, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-}
 
 @layer base {
   body {
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
 }
