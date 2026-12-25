@@ -37,7 +37,7 @@ export function DayStrip() {
           하루 동안 <br className="wide-only" />
           먼저 갈 방이 {COUNT[turns]} 번 바뀝니다
         </h2>
-        <p>예약 청소는 정해 둔 시각에 정해 둔 방을 치웁니다. 그런데 급한 곳은 하루에도 여러 번 옮겨 갑니다. 아침에는 비운 침실, 낮에는 택배가 온 현관, 저녁에는 요리를 마친 주방입니다.</p>
+        <p>예약 청소는 시각만 봅니다.<br />Lumos는 집에서 방금 있었던 일을 봅니다.</p>
       </div>
       <div className="lane-head" aria-hidden>
         {LANES.map((id) => (

@@ -10,35 +10,36 @@ import { findSituation, roomsOf, sceneOf, type Situation } from "@/lib/situation
 const SIT = findSituation("rainy_return") as Situation;
 const ROOMS = roomsOf(SIT);
 const HOME_SCENE = sceneOf(SIT);
+const SAY = `${(SIT.say ?? "").split(". ")[0]}.`; // 말풍선에는 첫 문장만
 // 첫 걸음은 문이 막 열린 순간이라 사람이 아직 현관에 있다
 const DOOR_SCENE: Scene = { ...HOME_SCENE, person: "entrance" };
 
-type Step = { title: string; body: ReactNode; close: { at: XY; zoom: number } | null };
+type Step = { title: string; body: string; close: { at: XY; zoom: number } | null };
 
 const STEPS: Step[] = [
   {
     title: "문이 열립니다",
-    body: "밤 9시, 비가 옵니다. 현관문이 밖에서 열렸고 잠드는 시각까지 두 시간 남았습니다. 로봇이 아는 것은 여기까지입니다.",
+    body: "밤 9시, 젖은 신발로 집에 들어옵니다.",
     close: { at: [5.3, 1.5], zoom: 2.1 },
   },
   {
     title: "무슨 일인지 알아챕니다",
-    body: "문이 밖에서 열렸으니 ‘막 들어옴’, 거실에서 움직임이 잡히니 ‘거실에 사람’입니다. 센서 12가지에서 오는 신호를 이런 규칙 13개로 읽고, 잠드는 시각까지 남은 시간은 시계로 잽니다.",
+    body: "센서 12가지와 시계로 집 안 상황을 읽습니다.",
     close: { at: [4.2, 1.9], zoom: 1.6 },
   },
   {
-    title: "방마다 점수를 더하고 뺍니다",
-    body: "현관은 평소 22점에 비 25점, 막 들어옴 15점을 더해 62점입니다. 거실은 다 더해 35점이지만 사람이 쉬고 있어 20점을 빼고 15점이 됩니다.",
+    title: "방마다 점수를 매깁니다",
+    body: "젖은 현관은 62점, 사람이 쉬는 거실은 15점입니다.",
     close: null,
   },
   {
     title: "점수가 높은 방부터 갑니다",
-    body: "현관이 먼저입니다. 거실은 30분 뒤로 미루고, 잘 시간이 다가온 침실은 건너뜁니다.",
+    body: "현관이 먼저입니다.\n거실은 30분 뒤에 가고, 침실은 건너뜁니다.",
     close: { at: [5.6, 2.3], zoom: 1.75 },
   },
   {
     title: "왜 그랬는지 말합니다",
-    body: "AI는 점수표를 받아 사람의 말로 옮기기만 합니다. 순서에는 손대지 못하므로 같은 상황이면 언제나 같은 순서가 나옵니다. 이 사이트에는 미리 다듬어 둔 문장을 실었습니다.",
+    body: "순서는 규칙이 정하고,\nAI는 까닭을 말로 옮기기만 합니다.",
     close: { at: [5, 3.1], zoom: 0.86 },
   },
 ];
@@ -99,7 +100,7 @@ export function How() {
           <Pin at={[5.5, 1.7]} z={0.4} className="note"><Note on={step === 2} side="right" sum>22 + 25 + 15 = <b>62</b></Note></Pin>
           <Pin at={[2.5, 3.0]} z={0.6} className="note"><Note on={step === 2} side="top" sum>35 − 20 = <b>15</b></Note></Pin>
         </HouseStage>
-        <blockquote className="how-say" data-on={step === 4}>{SIT.say}</blockquote>
+        <blockquote className="how-say" data-on={step === 4}><small>예시</small>{SAY}</blockquote>
       </div>
       <ol className="how-steps" ref={list}>
         {STEPS.map((s, i) => (

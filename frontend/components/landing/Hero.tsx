@@ -50,15 +50,15 @@ export function Hero() {
             비가 오면 현관부터.
           </h1>
           <p>
-            Lumos는 집 안 센서로 지금 상황을 읽고, 어디부터 청소할지 정하는 생활 맥락 로봇청소기입니다. 왜 그곳부터인지도 말해 줍니다.
+            Lumos는 생활 맥락 로봇청소기입니다.
+            <br />
+            집 안 상황을 보고 어디부터 청소할지 정합니다.
           </p>
           <div className="hero-cta">
             <Link href="/demo" className="btn btn-main">직접 해 보기</Link>
             <a href="#how" className="btn btn-sub">어떻게 정하나</a>
           </div>
-          <p className="hero-fact">
-            대학생 네 명이 만든 시뮬레이터입니다. <span>집 안의 모든 장면은 실제 점수 계산대로 움직입니다.</span>
-          </p>
+          <p className="hero-fact">대학생 네 명이 만든 시뮬레이터입니다.</p>
         </div>
         <div className="hero-stage">
           <HouseStage

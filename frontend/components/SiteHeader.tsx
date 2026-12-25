@@ -37,7 +37,7 @@ export function SiteHeader({ here }: { here: "intro" | "demo" | "lost" }) {
 export function SiteFooter() {
   return (
     <footer className="site-foot">
-      <p>Lumos는 성균관대학교 학생 네 명이 2026년 5월에 만든 학내 프로젝트입니다. LG전자의 제품이 아닙니다.</p>
+      <p>성균관대학교 학생 네 명의 학내 프로젝트이며, LG전자의 제품이 아닙니다.</p>
       <nav aria-label="바깥 링크">
         <a href="https://github.com/Team-LG-Clean-Robot/cleaning-context">GitHub</a>
         <a href="https://askewly.com/">Askewly</a>
