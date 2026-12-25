@@ -138,18 +138,19 @@ team-project-lg/
     ├── next.config.ts
     ├── app/
     │   ├── layout.tsx
-    │   ├── page.tsx             # 메인 시뮬레이터 페이지
-    │   └── api/                 # (사용 X — 백엔드 직접 호출)
+    │   ├── page.tsx             # 소개
+    │   ├── demo/page.tsx        # 데모
+    │   └── site.css · house.css # 시간대 색 · 집 모형
     ├── components/
-    │   ├── HouseMap.tsx         # SVG 2D 맵 + heatmap
-    │   ├── ScenarioPanel.tsx
-    │   ├── PriorityList.tsx
-    │   └── ExplanationCard.tsx
+    │   ├── house/               # 집 모형, 로봇, 비
+    │   ├── landing/             # 소개 페이지 구역
+    │   └── demo/                # 데모 페이지 부품
     ├── lib/
-    │   ├── api.ts               # fetch wrapper
+    │   ├── scoring.ts           # 점수 계산 (backend scoring.py 와 같은 규칙)
+    │   ├── situations.ts        # 여덟 상황과 하루 열 장면
+    │   ├── house/               # 좌표, 로봇의 길, 장면
     │   └── types.ts             # 백엔드 schema와 1:1
-    └── styles/
-        └── globals.css
+    └── scripts/                 # 점수 대조, 글꼴, 집 모형 굽기
 ```
 
 ## 3. 데이터 모델 (Pydantic)

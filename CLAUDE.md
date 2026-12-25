@@ -38,7 +38,7 @@
 | `docs/SCENARIO_EXPANSION_TECH.md` | 신규 시나리오 (택배·식사 후) 구현 시 |
 | `docs/DEMO_SCRIPT.md` | 발표·시연 시 + 조현서 Q&A 보강 시 |
 | `DEPLOY.md` | 배포 매뉴얼 (Render·Vercel) |
-| `DESIGN.md` | 디자인 토큰·컴포넌트 spec (semantic 토큰만 사용) |
+| `DESIGN.md` | 웹 두 페이지(소개·데모)의 색·글자·집 모형·움직임 기준 (2026-12-26 다시 씀) |
 
 ### Tier 4 — 운영 (사람만, AI 거의 안 봄)
 - `exports/kickoff/` · `exports/planning-v2/` — Typst PDF 산출 (`.typ` 만 편집)
@@ -120,7 +120,7 @@ exports/   Typst 사업계획서·킥오프 PDF (kickoff/ · planning-v2/)
 cd backend && .venv/Scripts/activate && uvicorn app.main:app --port 8123 --reload
 
 # 웹 프론트
-cd frontend && NEXT_PUBLIC_API_URL=http://localhost:8123 pnpm dev
+cd frontend && pnpm dev   # 백엔드를 부르지 않는다
 
 # 모바일 (웹 미리보기)
 cd mobile && flutter run -d chrome --web-port 8770
@@ -144,12 +144,14 @@ LLM 호출 키: `backend/.env`의 `TIMELY_API_KEY` (출력 금지).
   - 새 센서·추론 규칙은 `sensors.json` / `sensor_inference_rules.json` 만 수정 (코드 분기 금지).
 - **웹 프론트**
   - TypeScript strict. `any` 금지. API 타입은 `frontend/lib/types.ts`에서 단일 출처.
-  - 디자인 토큰은 `app/globals.css` `@theme`. 색은 `paper / ink / lg-red / gold / line` — 임의 hex 추가 금지.
+  - 색·글자·움직임은 `DESIGN.md` 와 `app/site.css` 를 따른다. 다섯 시간대 색 밖의 hex 추가 금지.
+  - 점수는 브라우저에서 계산한다(`lib/scoring.ts`, 이벤트 사본 `lib/static-events.json`). 백엔드 점수 규칙을 바꾸면 같이 맞추고 `scripts/check-scoring.py` 로 확인한다.
+  - 문구를 고치면 `pnpm font` 로 글꼴을 다시 만든다(쓰는 글자만 담겨 있다).
   - a11y: H1 1개, SVG `role="img" + aria-label`, 색 대비 AA.
   - 차트 라이브러리 도입 금지 (inline SVG + Tailwind).
 - **모바일**
   - Riverpod state, Dio HTTP. API 모델은 `mobile/lib/api/models/` 단일 출처.
-  - 디자인 토큰은 `mobile/lib/theme/tokens.dart` — 웹 토큰(paper/ink/lg-red/gold)과 1:1 매핑.
+  - 디자인 토큰은 `mobile/lib/theme/tokens.dart` — 2026-05 웹 토큰(paper/ink/lg-red/gold)을 옮긴 값. 지금 웹과는 다르다.
   - `flutter analyze` 0 issue 유지.
 - **공통**
   - 한국어 UI·문서. 코드 식별자는 영어.

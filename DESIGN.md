@@ -1,102 +1,67 @@
----
-name: "Minimal"
-version: "0.1.0"
+# Lumos 웹 디자인
 
-tokens:
-  color:
-    primitive:
-      gray:
-        "50":  { value: "oklch(99% 0 0)", type: color }
-        "100": { value: "oklch(97% 0 0)", type: color }
-        "300": { value: "oklch(85% 0 0)", type: color }
-        "500": { value: "oklch(55% 0 0)", type: color }
-        "700": { value: "oklch(30% 0 0)", type: color }
-        "900": { value: "oklch(12% 0 0)", type: color }
-      accent:
-        "500": { value: "oklch(50% 0 0)", type: color }
-    semantic:
-      surface:
-        base:  { value: "{color.primitive.gray.50}", type: color }
-        muted: { value: "{color.primitive.gray.100}", type: color }
-      text:
-        default: { value: "{color.primitive.gray.900}", type: color }
-        muted:   { value: "{color.primitive.gray.700}", type: color }
-      action:
-        primary: { value: "{color.primitive.gray.900}", type: color }
-      border:
-        default: { value: "{color.primitive.gray.300}", type: color }
+소개(`/`)와 데모(`/demo`) 두 페이지의 모양을 정한 문서다. 값의 원본은 `frontend/app/site.css` 와 `house.css` 이고, 여기에는 그 값을 고른 까닭과 지킬 것을 적는다. 앱(`mobile/`)은 2026년 5월의 모양을 그대로 쓴다.
 
-  dimension:
-    space:
-      "1": { value: "4px",  type: dimension }
-      "2": { value: "8px",  type: dimension }
-      "4": { value: "16px", type: dimension }
-      "8": { value: "32px", type: dimension }
-      "12": { value: "48px", type: dimension }
-      "16": { value: "64px", type: dimension }
-    radius:
-      sm: { value: "2px", type: dimension }
-      md: { value: "4px", type: dimension }
+## 1. 한 문장
 
-  typography:
-    font:
-      sans: { value: "Inter Variable, system-ui, sans-serif", type: fontFamily }
-    scale:
-      sm:   { value: "14px", type: dimension }
-      base: { value: "16px", type: dimension }
-      lg:   { value: "20px", type: dimension }
-      xl:   { value: "28px", type: dimension }
-      "2xl": { value: "40px", type: dimension }
-    weight:
-      regular: { value: 400, type: fontWeight }
-      medium:  { value: 500, type: fontWeight }
+집 모형이 주인공이고, 화면의 색은 집 안의 시간을 따라간다.
 
-themes:
-  default: { base: true }
-  dark:
-    color.semantic.surface.base:   { value: "{color.primitive.gray.900}", type: color }
-    color.semantic.surface.muted:  { value: "{color.primitive.gray.700}", type: color }
-    color.semantic.text.default:   { value: "{color.primitive.gray.50}",  type: color }
-    color.semantic.text.muted:     { value: "{color.primitive.gray.300}", type: color }
-    color.semantic.action.primary: { value: "{color.primitive.gray.50}",  type: color }
-    color.semantic.border.default: { value: "{color.primitive.gray.700}", type: color }
----
+## 2. 색
 
-# Minimal — Swiss / Functional
+장면의 시각이 정해지면 `data-light` 하나로 바탕, 글자, 줄, 강조색이 함께 바뀐다. 새 색을 따로 만들지 않고 아래 다섯 벌 안에서 쓴다.
 
-## 1. Personality
-무채색 단일 컬러 + 1 accent. 큰 여백, 작은 컴포넌트. "그릇이 사라지고 콘텐츠만 남는다."
+| 이름 | 언제 | 바탕 | 글자 | 옅은 글자 | 강조 |
+|---|---|---|---|---|---|
+| `morning` | 05:30~08:59 | `#efe4d2` | `#211a12` | `#5d5245` | `#d83a28` |
+| `day` | 09:00~17:19 | `#e2e7e9` | `#171c1f` | `#4c565b` | `#d83a28` |
+| `evening` | 17:20~19:59 | `#474360` | `#f8f4f4` | `#cdc7d6` | `#ff6443` |
+| `night` | 20:00 이후 | `#131a2b` | `#f1f3f8` | `#aab3c8` | `#ff6443` |
+| `late` | 침실에서 자거나 잠들 무렵, 05:30 전 | `#0e1424` | `#eceff6` | `#a0aac2` | `#ff6443` |
 
-## 2. Color
-무채색만. 색은 정보 위계로만 사용. action.primary = 검정. 호버 = 80% 검정.
+- 강조색은 하나다. 지금 먼저 가는 방과 가장 중요한 단추에만 쓴다. 강조색을 글자로 쓸 때는 더 또렷한 `--alarm` 을 쓴다.
+- 글자는 바탕과 4.5:1 이상 차이가 나야 한다. 옅은 칠(`--fill`) 위에 놓이는 글자도 같다.
+- 변수를 바깥 요소에 다시 걸지 않는다. `body:has(...)` 로 같은 변수를 바꾸면 글자색 전환이 옛 색에 멈춘다(2026-12-26 에 겪었다). 화면 밖 여백과 폰 주소창 색은 `usePageTint` 가 맞춘다.
 
-## 3. Typography
-Inter Variable 하나. weight 400/500 만. 본문 16/28, 헤딩 letter-spacing -2%.
+## 3. 글자
 
-## 4. Spacing & Layout
-큰 여백 (`space.12`, `space.16` 적극). container max 960px. 1-column 우선.
+Pretendard 에서 이 사이트에 쓰는 글자만 뽑아 87KB 로 줄인 `Lumos Sans` 하나를 쓴다(굵기 300~700). 문구를 고치면 `pnpm font` 로 다시 만들고, 빠진 글자는 `python scripts/subset-font.py --check` 로 본다.
 
-## 5. Radius & Borders
-거의 직각 (`radius.sm` = 2px). border 1px solid `border.default`.
+- 제목은 700, 자간 -0.035~-0.045em, 줄 높이 1.2~1.25.
+- 본문은 16~19px, 줄 높이 1.65~1.75, 색은 옅은 글자.
+- 시각과 점수는 폭이 같은 숫자(`tabular-nums`)로 쓴다.
+- 가장 작은 글자는 13px 이고, 뜻을 혼자 지는 글에는 쓰지 않는다.
 
-## 6. Elevation & Motion
-**그림자 절대 금지**. 위계는 보더와 여백으로만. transition 150ms ease-out.
+## 4. 집 모형
 
-## 7. Components
-### Button
-- height 40, padding-x 24. radius `sm`.
-- primary: 검정 배경 / 흰 텍스트. hover opacity 0.85.
-- secondary: 투명 / 1px 보더.
+Blender 로 미리 구운 그림이다. 5월의 평면도(100px = 1m)를 그대로 세웠고, 카메라는 남서쪽 위에서 내려다본다(방위 20°, 높이 52°, 원근 없음).
 
-### Input
-- 보더 없음, bottom-border 1px. focus 시 2px.
+- 시간대마다 빈 집 한 장이 있고, 사람과 물건은 달라진 자리만 오려 낸 작은 조각이다. 브라우저는 그림을 겹치고 로봇, 먼지, 지나간 자리만 그린다.
+- 집을 고치려면 `frontend/scripts/house/house.py` 를 고치고 `python frontend/scripts/house/build.py` 를 돌린다. 좌표와 로봇의 길도 같은 모형에서 나온다.
+- 집 위에 표시를 붙일 때는 화면 좌표 대신 미터로 적는다(`<Pin at={[5.58, 0.12]} />`).
 
-### Card
-- 보더만. 패딩 32. 그림자 없음.
+## 5. 움직임
 
-## 8. Anti-patterns
-- 그림자 / gradient / 둥근 모서리(>4px) / 컬러 액센트 2개 이상
+- 로봇의 자리는 시간의 함수다(`lib/house/run.ts`). 다시 보기, 빠르게 보기, 하루 이어 보기가 모두 한 계산을 쓴다.
+- 움직임은 일이 일어났다는 것을 알릴 때만 쓴다. 장면 바꾸기 0.9초, 가까이 보기 1.2초, 색 바꾸기 1.1초.
+- 움직임을 줄이도록 설정한 사람에게는 로봇이 멈춘 채로 보이고 장면도 저절로 넘어가지 않는다. 데모에서는 「로봇 움직이기」를 눌러야 움직인다.
 
-## 9. Changelog
-## 2026-05-14
-- 초안.
+## 6. 배치
+
+- PC 데모는 1440×900 한 화면 안에 상황, 집, 까닭, 하루를 모두 둔다. 무엇을 눌러도 바뀌는 것이 그 자리에서 보인다.
+- 폰은 집, 상황, 까닭 순서로 쌓는다. 상황을 누를 때 집과 까닭이 함께 보여야 한다.
+- 상자를 겹겹이 두르지 않는다. 가는 줄과 여백으로 나눈다.
+
+## 7. 글
+
+차분한 입니다체로 쓴다. 읽는 사람이 겪는 상황을 먼저 말하고, 로봇이 한 일과 까닭을 잇는다. 점수를 설명하는 문장은 계산한 값과 맞는지 확인하고 싣는다. 까닭은 점수표에 있는 것만 댄다(「소리가 잘 닿지 않아서」처럼 규칙에 없는 까닭을 지어내지 않는다). 아직 되지 않는 일은 「하도록 설계했습니다」로 쓴다.
+
+## 8. 하지 않는 것
+
+- 차트 라이브러리, 장식으로 도는 움직임, 두 번째 강조색
+- 기기를 실제로 연결한 것처럼 보이는 표현
+- LG 로고
+
+## 9. 바뀐 일
+
+- 2026-12-26 소개와 데모 두 페이지로 다시 만들고, 무채색 평면도를 집 모형과 시간의 색으로 바꿨다.
+- 2026-05-14 무채색 초안. 앱은 이때의 값을 쓴다.

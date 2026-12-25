@@ -38,8 +38,7 @@ curl -L -o assets/fonts/PretendardVariable.ttf \
 curl -L -o assets/fonts/JetBrainsMono-Medium.ttf \
   https://github.com/JetBrains/JetBrainsMono/raw/master/fonts/ttf/JetBrainsMono-Medium.ttf
 
-# Robot vacuum 이미지 (기존 웹에서 재사용)
-cp ../frontend/public/robot-vacuum.png assets/images/
+# Robot vacuum 이미지는 assets/images/robot-vacuum.png 로 이미 들어 있다
 
 # 앱 아이콘은 사용자가 ChatGPT 이미지로 만들어 assets/images/app_icon.png 에 넣고:
 dart run flutter_launcher_icons
