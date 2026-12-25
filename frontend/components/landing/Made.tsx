@@ -1,11 +1,5 @@
 import Link from "next/link";
-
-const DRAWN = [
-  { file: "0514", when: "5월 14일", text: "점수를 색으로 칠한 평면도" },
-  { file: "0526", when: "5월 26일", text: "실제 집 같은 도면에 올린 로봇" },
-  { file: "0530", when: "5월 30일", text: "문을 지나다니는 로봇" },
-  { file: "1226", when: "12월 26일", text: "입체로 다시 지은 집" },
-];
+import { Evening } from "./Evening";
 
 const TEAM = [
   { name: "전유성", lead: true, role: "총괄, 백엔드, 웹과 모바일, 발표" },
@@ -20,20 +14,31 @@ export function Made() {
   return (
     <section className="mood made" data-light="morning" id="made" aria-labelledby="made-title">
       <div className="sec-head">
-        <h2 id="made-title">네 번 그려 본 같은 저녁</h2>
-        <p>2026년 5월, 성균관대 RISE와 LG전자의 가전 멘토링에서 시작했습니다.</p>
+        <h2 id="made-title">
+          요리 끝난 저녁,
+          <br />
+          다시 그린 집
+        </h2>
+        <p>
+          2026년 5월, 성균관대 RISE와 LG전자의 가전 멘토링에서 시작했습니다.
+          <br />
+          방 점수는 그달 말에 다시 정했습니다.
+        </p>
       </div>
       <ol className="drawn">
-        {DRAWN.map((d) => (
-          <li key={d.file}>
-            <picture>
-              <source type="image/avif" srcSet={`/made/${d.file}.avif`} />
-              <img src={`/made/${d.file}.webp`} alt="" width={960} height={640} loading="lazy" decoding="async" />
-            </picture>
-            <h3>{d.when}</h3>
-            <p>{d.text}</p>
-          </li>
-        ))}
+        <li>
+          <picture>
+            <source type="image/avif" srcSet="/made/0514.avif" />
+            <img src="/made/0514.webp" alt="다섯 방을 점수에 따라 노랑에서 주황으로 칠한 평면도. 주방이 50점으로 가장 높다" width={1680} height={1120} loading="lazy" decoding="async" />
+          </picture>
+          <h3>5월 14일</h3>
+          <p>점수를 색으로 칠한 평면도</p>
+        </li>
+        <li>
+          <Evening />
+          <h3>12월 26일</h3>
+          <p>신호와 결정이 함께 보이는 입체 모형</p>
+        </li>
       </ol>
       <div className="story">
         <div>

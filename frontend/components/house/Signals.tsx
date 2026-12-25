@@ -106,6 +106,10 @@ function usePlaces(root: RefObject<HTMLElement | null>, signals: Signal[], quiet
     const place = () => {
       const home = stage.getBoundingClientRect();
       const narrow = home.width <= NARROW;
+      // 상자 안에 놓인 집은 상자 끝에서, 아니면 화면 끝에서 멈춘다.
+      const frame = stage.closest("[data-frame]")?.getBoundingClientRect();
+      const min = (frame?.left ?? 0) + 4 - home.left;
+      const max = (frame?.right ?? window.innerWidth) - 4 - home.left;
       const at = (s: Signal): XY => {
         const [x, y] = project(s.at[0], s.at[1], s.z);
         return [(0.5 + ((x / STAGE_W) * 100 - cx) * z * 0.01) * home.width, (0.5 + ((y / STAGE_H) * 100 - cy) * z * 0.01) * home.height];
@@ -133,7 +137,7 @@ function usePlaces(root: RefObject<HTMLElement | null>, signals: Signal[], quiet
         });
         const free = (side: Side) => {
           const b = boxAt(side, at(s), w, el.offsetHeight);
-          return b[0] + home.left >= 4 && b[2] + home.left <= window.innerWidth - 4 && ![...taken, ...dots].some((t) => meets(b, t));
+          return b[0] >= min && b[2] <= max && ![...taken, ...dots].some((t) => meets(b, t));
         };
         const side = left > 0 ? (TRY[s.side].find(free) ?? null) : null;
         next[s.id] = side;
