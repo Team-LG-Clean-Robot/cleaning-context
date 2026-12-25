@@ -41,9 +41,10 @@ export function Made() {
           <p>상황을 사람이 입력하는 대신 센서가 알아채게 했습니다. <br className="wide-only" />기록을 집 안에 두기로 한 것도 이때입니다.</p>
         </div>
         <div>
-          <h3>사람이 있는 방을 맞히는 모델</h3>
+          <h3>‘거실에 사람’을 알아채는 모델</h3>
           <p>
-            <a href="https://zenodo.org/records/15708568">공개된 생활 데이터</a>로 만들어, 시험용 1만 2천 건에서 <span className="nowrap">98.9%를</span> 맞혔습니다.
+            사람이 어느 방에 있는지 <a href="https://zenodo.org/records/15708568">공개된 생활 데이터</a>로 배웠습니다. <br className="wide-only" />
+            시험용 1만 2천 건에서 <span className="nowrap">98.9%를</span> 맞혔습니다.
           </p>
         </div>
       </div>

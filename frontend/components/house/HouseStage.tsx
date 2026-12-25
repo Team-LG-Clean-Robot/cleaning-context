@@ -1,10 +1,14 @@
 "use client";
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { ROOM_IDS, ROOM_LABEL, type RoomId, type RoomScore } from "@/lib/types";
-import { PX_PER_M, ROOM_FLOOR, ROOM_POINTS, ROOM_TAG, STAGE_H, STAGE_W, partBox, project, type LightState, type PartId, type XY } from "@/lib/house/geo";
+import { NAV, PX_PER_M, ROOM_FLOOR, ROOM_POINTS, ROOM_TAG, STAGE_H, STAGE_W, partBox, project, type LightState, type PartId, type XY } from "@/lib/house/geo";
 import { doneRooms, frameAt, pointAt, skipped, type Crumb, type Frame, type Run } from "@/lib/house/run";
 import type { Scene } from "@/lib/house/scene";
+import type { Signal } from "@/lib/house/signals";
 import raw from "@/lib/house/house-data.json";
+import { Columns, columnTop } from "./Columns";
+import { spotStyle } from "./Pin";
+import { BEAT, SignalPins, Wires, useBeat, useRise } from "./Signals";
 
 export type StagePhase = { kind: Frame["kind"]; room: RoomId | null; done: RoomId[]; finished: boolean };
 
@@ -25,6 +29,22 @@ type Props = {
   robot?: { current: XY };
   /** 가까이 볼 자리(m)와 배율. 없으면 집 전체를 본다. */
   close?: { at: XY; zoom: number } | null;
+  /** 지금 점수를 바꾼 신호. 주면 기기에 불이 켜지고 로봇에게 가는 것이 보인다. */
+  signals?: Signal[];
+  /** 켜져 있지만 이번에는 쓰이지 않은 센서 */
+  quiet?: Signal[];
+  names?: boolean;
+  means?: boolean;
+  /** 신호를 보고 떠나기까지의 빠르기. 작을수록 빠르고, 0 이면 기다리지 않는다. */
+  pace?: number;
+  /** 박자를 밖에서 정할 때(스크롤 등). 갈 방이 정해졌는지도 함께 준다. */
+  beat?: number;
+  decided?: boolean;
+  onBeat?: (n: number) => void;
+  /** 방마다 점수 기둥을 세운다 */
+  columns?: boolean;
+  /** 이름표에 가는 순서도 적을지 */
+  ranks?: boolean;
   /** 집 위에 얹는 표시. Pin 으로 자리를 잡는다. */
   children?: ReactNode;
   sizes: string;
@@ -175,13 +195,18 @@ function strokePath(ctx: CanvasRenderingContext2D, pts: Run["legs"][number], upt
   ctx.stroke();
 }
 
-function Floor({ run, light, playing, speed, clock, onPhase, focus, robot }: {
+function Floor({ run, light, playing, speed, clock, onPhase, focus, robot, decided, scores, weighing }: {
   run: Run; light: LightState; playing: boolean; speed: number; clock?: { current: number };
   onPhase?: (p: StagePhase) => void; focus: RoomId | null; robot?: { current: XY };
+  /** 갈 방이 정해졌는지. 그 전에는 길도, 방의 불빛도 보이지 않는다. */
+  decided: boolean;
+  scores: RoomScore[];
+  /** 다섯 방을 견주는 동안. 방마다 점수만큼 바닥이 밝아진다. */
+  weighing: boolean;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
-  const live = useRef({ run, light, playing, speed, clock, onPhase, focus, robot });
-  live.current = { run, light, playing, speed, clock, onPhase, focus, robot };
+  const live = useRef({ run, light, playing, speed, clock, onPhase, focus, robot, decided, scores, weighing });
+  live.current = { run, light, playing, speed, clock, onPhase, focus, robot, decided, scores, weighing };
   const wake = useRef<() => void>(() => undefined);
 
   useEffect(() => {
@@ -206,6 +231,7 @@ function Floor({ run, light, playing, speed, clock, onPhase, focus, robot }: {
     let visible = true;
     let glow = 0;
     let glowRoom: RoomId | null = null;
+    let weigh = 0;
     let css = 0;
 
     const resize = () => {
@@ -236,10 +262,12 @@ function Floor({ run, light, playing, speed, clock, onPhase, focus, robot }: {
       if (s.robot) s.robot.current = f.at;
       const done = doneRooms(s.run, t);
       const finished = s.run.legs.length > 0 && t >= s.run.total;
-      const phase = `${f.kind}|${f.room}|${done.join()}|${finished}`;
+      const kind = s.decided ? f.kind : "idle";
+      const room = s.decided ? f.room : null;
+      const phase = `${kind}|${room}|${done.join()}|${finished}`;
       if (phase !== sent) {
         sent = phase;
-        s.onPhase?.({ kind: f.kind, room: f.room, done, finished });
+        s.onPhase?.({ kind, room, done, finished });
       }
 
       const W = cv2.width;
@@ -254,18 +282,24 @@ function Floor({ run, light, playing, speed, clock, onPhase, focus, robot }: {
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
-      const aim = s.focus ?? f.room;
+      const aim = s.focus ?? room;
       if (aim !== glowRoom) {
         if (glow <= 0.02 || !glowRoom) glowRoom = aim;
         else glow = Math.max(0, glow - dt * 4);
       }
       const want = aim && aim === glowRoom ? 1 : 0;
       glow += (want - glow) * Math.min(1, dt * 5);
-      if (glowRoom && glow > 0.01) {
-        ctx.fillStyle = `rgba(${look.accent},${0.17 * glow})`;
+      const shine = (id: RoomId, alpha: number) => {
+        ctx.fillStyle = `rgba(${look.accent},${alpha})`;
         ctx.beginPath();
-        ROOM_FLOOR[glowRoom].forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+        ROOM_FLOOR[id].forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
         ctx.fill();
+      };
+      if (glowRoom && glow > 0.01) shine(glowRoom, 0.17 * glow);
+      weigh += ((s.weighing ? 1 : 0) - weigh) * Math.min(1, dt * (s.weighing ? 4.5 : 3.2));
+      if (weigh > 0.01) {
+        const best = Math.max(1, ...s.scores.map((r) => r.final));
+        for (const r of s.scores) if (r.final > 0) shine(r.room_id, 0.34 * weigh * (r.final / best) ** 2);
       }
 
       ctx.strokeStyle = look.trail;
@@ -281,7 +315,7 @@ function Floor({ run, light, playing, speed, clock, onPhase, focus, robot }: {
       }
 
       const leg = s.run.legs[f.leg];
-      if (leg && leg.kind === "travel") {
+      if (s.decided && leg && leg.kind === "travel") {
         ctx.fillStyle = `rgba(${look.accent},.9)`;
         ctx.globalAlpha = 1;
         for (let d = Math.ceil((f.gone + 0.32) / 0.2) * 0.2; d < leg.length; d += 0.2) {
@@ -306,7 +340,7 @@ function Floor({ run, light, playing, speed, clock, onPhase, focus, robot }: {
         ctx.drawImage(sheet, (n % 8) * SPRITE_PX, Math.floor(n / 8) * SPRITE_PX, SPRITE_PX, SPRITE_PX, px * k - size / 2, py * k - size / 2, size, size);
       }
 
-      const moving = (s.clock ? true : s.playing && !finished) || Math.abs(gap) > 0.02 || Math.abs(want - glow) > 0.01 || aim !== glowRoom;
+      const moving = (s.clock ? true : s.playing && !finished) || Math.abs(gap) > 0.02 || Math.abs(want - glow) > 0.01 || aim !== glowRoom || s.weighing || weigh > 0.01;
       if (moving && visible) raf = requestAnimationFrame(draw);
       else last = 0;
     };
@@ -330,7 +364,7 @@ function Floor({ run, light, playing, speed, clock, onPhase, focus, robot }: {
     };
   }, []);
 
-  useEffect(() => wake.current(), [run, light, playing, speed, focus]);
+  useEffect(() => wake.current(), [run, light, playing, speed, focus, decided, weighing]);
 
   return (
     <canvas
@@ -357,20 +391,10 @@ function Steam({ at }: { at: "kitchen" | "bathroom" }) {
   );
 }
 
-/* ── 집 위에 얹는 표시 ───────────────────────────────────────── */
-
-const pct = ([x, y]: XY) => ({ "--x": (x / STAGE_W) * 100, "--y": (y / STAGE_H) * 100 }) as CSSProperties;
-
-/** 집 안의 한 점(m)에 붙는 표시. 가까이 볼 때도 크기는 그대로고 자리만 따라간다. */
-export function Pin({ at, z = 0, className = "", children }: { at: XY; z?: number; className?: string; children: ReactNode }) {
-  return (
-    <div className={`house-pin ${className}`} style={pct(project(at[0], at[1], z))}>
-      {children}
-    </div>
-  );
-}
-
 /* ── 이름표 ──────────────────────────────────────────────────── */
+
+const NONE: Signal[] = [];
+let turns = 0;
 
 function tagState(s: RoomScore, phase: StagePhase, first: RoomId | null) {
   if (skipped(s)) return "skip";
@@ -381,7 +405,28 @@ function tagState(s: RoomScore, phase: StagePhase, first: RoomId | null) {
   return "wait";
 }
 
-export function HouseStage({ scene, run, scores, playing, speed = 1, clock, onPhase, onRoom, selected = null, tags = true, sizes, priority = false, className = "", label, robot, close = null, children }: Props) {
+/** 방 이름표. 판단이 서기 전에는 평소 점수를 보이다가, 서는 순간 지금 점수로 바뀐다. */
+function Tags({ scores, phase, order, judged, still, columns, ranks }: { scores: RoomScore[]; phase: StagePhase; order: RoomId[]; judged: boolean; still: boolean; columns: boolean; ranks: boolean }) {
+  const first = order[0] ?? null;
+  const k = useRise(judged, still ? 0 : 500);
+  const byRoom = new Map(scores.map((s) => [s.room_id, s]));
+  return ROOM_IDS.map((id) => {
+    const s = byRoom.get(id);
+    if (!s) return null;
+    const { at, side } = columns ? { at: columnTop(s), side: "top" } : ROOM_TAG[id];
+    const st = !judged ? "wait" : columns ? (id === first ? "now" : "wait") : tagState(s, phase, first);
+    const n = Math.round(s.base + (s.final - s.base) * k);
+    return (
+      <span key={id} className="house-tag" data-room={id} data-state={st} data-side={side} style={spotStyle(at)}>
+        {ranks && order.includes(id) && <em>{order.indexOf(id) + 1}</em>}
+        <b>{ROOM_LABEL[id]}</b>
+        <i>{st === "done" ? "끝" : st === "skip" ? "쉼" : st === "later" ? (ranks ? "30분 뒤" : "나중에") : `${n < 0 ? `−${-n}` : n}${columns ? "" : "점"}`}</i>
+      </span>
+    );
+  });
+}
+
+export function HouseStage({ scene, run, scores, playing, speed = 1, clock, onPhase, onRoom, selected = null, tags = true, sizes, priority = false, className = "", label, robot, close = null, signals = NONE, quiet = NONE, names = false, means = false, pace = 0, beat, decided, onBeat, columns = false, ranks = false, children }: Props) {
   const [phase, setPhase] = useState<StagePhase>({ kind: "idle", room: null, done: [], finished: false });
   // 집 그림은 크고 사람 조각은 작아서 조각이 먼저 온다. 집이 보일 때까지 그 위의 것을 숨기고 로봇도 세워 둔다.
   const [housed, setHoused] = useState(false);
@@ -394,15 +439,25 @@ export function HouseStage({ scene, run, scores, playing, speed = 1, clock, onPh
     },
     [],
   );
-  const byRoom = new Map(scores.map((s) => [s.room_id, s]));
+  const own = useBeat(run, housed, pace);
+  const now = beat ?? own;
+  const judged = decided ?? own >= BEAT.judged;
+  const weighing = beat === undefined && !!pace && (own === BEAT.sent || own === BEAT.judged);
+  const still = pace === 0;
+  const tell = useRef(onBeat);
+  tell.current = onBeat;
+  useEffect(() => tell.current?.(now), [now]);
+  const start = run.legs[0]?.pts[0] ?? NAV.home;
+  // 새로 정할 때마다 줄을 새로 그린다. 그대로 두면 앞의 줄이 거꾸로 감긴다.
+  const turn = useMemo(() => ++turns, [run]); // eslint-disable-line react-hooks/exhaustive-deps
   const aim = close ? project(close.at[0], close.at[1]) : null;
-  const view = { "--cx": aim ? (aim[0] / STAGE_W) * 100 : 50, "--cy": aim ? (aim[1] / STAGE_H) * 100 : 50, "--z": close?.zoom ?? 1 } as CSSProperties;
+  const view = { cx: aim ? (aim[0] / STAGE_W) * 100 : 50, cy: aim ? (aim[1] / STAGE_H) * 100 : 50, z: close?.zoom ?? 1 };
 
   return (
-    <div role="group" aria-label={label} className={`house-stage ${className}`} data-light={scene.light} data-housed={housed} style={view}>
+    <div role="group" aria-label={label} className={`house-stage ${className}`} data-light={scene.light} data-housed={housed} style={{ "--cx": view.cx, "--cy": view.cy, "--z": view.z } as CSSProperties}>
       <div className="house-world">
         <Layers scene={scene} sizes={sizes} priority={priority} onHoused={() => setHoused(true)} />
-        <Floor run={run} light={scene.light} playing={playing && housed} speed={speed} clock={clock} onPhase={handle} focus={selected} robot={robot} />
+        <Floor run={run} light={scene.light} playing={playing && housed && (beat !== undefined || own >= BEAT.go)} speed={speed} clock={clock} onPhase={handle} focus={selected} robot={robot} decided={judged} scores={scores} weighing={weighing} />
         {scene.steam && <Steam at={scene.steam} />}
         {onRoom && (
         <svg viewBox={`0 0 ${STAGE_W} ${STAGE_H}`} className="absolute inset-0 h-full w-full">
@@ -419,24 +474,12 @@ export function HouseStage({ scene, run, scores, playing, speed = 1, clock, onPh
           ))}
         </svg>
         )}
+        <Columns scores={scores} on={columns} still={still} />
+        {signals.length > 0 && <Wires key={turn} signals={signals} to={start} beat={now} still={still} />}
       </div>
+      <SignalPins signals={signals} quiet={quiet} beat={now} names={names} means={means} view={view} />
       {children}
-      {tags &&
-        ROOM_IDS.map((id) => {
-          const s = byRoom.get(id);
-          if (!s) return null;
-          const { at, side } = ROOM_TAG[id];
-          const st = tagState(s, phase, run.order[0] ?? null);
-          return (
-            <span
-              key={id} className="house-tag" data-room={id} data-state={st} data-side={side}
-              style={pct(at)}
-            >
-              <b>{ROOM_LABEL[id]}</b>
-              <i>{st === "done" ? "끝" : st === "skip" ? "쉼" : st === "later" ? "나중에" : s.final}</i>
-            </span>
-          );
-        })}
+      {tags && <Tags scores={scores} phase={phase} order={run.order} judged={judged} still={still} columns={columns} ranks={ranks} />}
     </div>
   );
 }

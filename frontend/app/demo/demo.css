@@ -48,7 +48,8 @@
 .run-ctl button { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 999px; background: var(--fill); font-size: 14px; font-weight: 600; transition: background-color 0.2s, color 0.2s; }
 .run-ctl button[aria-pressed="true"] { background: var(--ink); color: var(--page); }
 
-.demo-say { position: relative; z-index: 2; align-self: start; padding-top: 36px; }
+.demo-say { position: relative; z-index: 2; align-self: start; padding-top: 36px; transition: opacity 0.45s; }
+.demo-say[data-told="false"] { opacity: 0.22; transition-duration: 0.1s; }
 .demo-say h2 { font-size: 30px; line-height: 1.25; font-weight: 700; letter-spacing: -0.035em; }
 .demo-say > div p { margin-top: 12px; font-size: 16px; line-height: 1.65; color: var(--soft); min-height: 6.6em; }
 .ranks { margin-top: 14px; border-top: 1px solid var(--line); }
@@ -106,7 +107,7 @@
 }
 @media (max-width: 900px) {
   .demo-main { display: flex; flex-direction: column; align-items: stretch; min-height: 0; padding-inline: 0; }
-  .demo-house { order: 1; margin: -6px -4vw 0; }
+  .demo-house { order: 1; margin: -6px -4vw 0; padding-bottom: clamp(0px, (400px - 100vw) * 0.2, 16px); /* 좁을수록 욕실 이름표가 단추에 가까워진다 */ }
   .demo-pick { order: 2; padding: 6px 0 0; align-self: stretch; }
   .demo-say { order: 3; align-self: stretch; padding: 14px var(--side) 0; }
   .demo-pick h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -121,7 +122,7 @@
   .tuner { padding: 4px var(--side) 0; }
   .chips span { padding: 10px 14px; font-size: 15px; }
   .clock { left: calc(4vw + var(--side)); top: 0; }
-  .clock time { font-size: 28px; }
+  .clock time { font-size: clamp(20px, 14vw - 25px, 28px); }
   .clock span { display: none; }
   .run-ctl { right: calc(4vw + 12px); bottom: 0; }
   .run-ctl button { width: 40px; height: 40px; padding: 0; justify-content: center; font-size: 0; gap: 0; }

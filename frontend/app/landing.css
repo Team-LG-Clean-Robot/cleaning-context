@@ -13,8 +13,10 @@ html { scroll-behavior: smooth; }
 .hero-stage { margin: -3vh -1vw -4vh -2.5vw; }
 .hero-stage .house-stage { max-width: calc((100svh - 190px) * 1.36); margin-inline: auto; }
 .hero-day { position: relative; z-index: 2; padding: 0 var(--side) 26px; }
-.hero-say { margin-bottom: 16px; font-size: 17px; line-height: 1.5; }
-.hero-say strong { margin-right: 0.4em; font-weight: 700; }
+.hero-say { margin-bottom: 16px; font-size: 17px; line-height: 1.5; opacity: 0; transform: translateY(6px); }
+/* 이름표의 점수가 다 굴러간 뒤에 결정이 뜬다. */
+.hero-say[data-told="true"] { opacity: 1; transform: none; transition: opacity 0.4s 0.5s, transform 0.4s 0.5s; }
+.hero-say strong { margin-right: 0.4em; font-weight: 700; color: var(--alarm); }
 .hero-say span { color: var(--soft); }
 
 /* ── 구역의 머리 ── */
@@ -30,9 +32,12 @@ html { scroll-behavior: smooth; }
 .band-when time { display: block; font-size: clamp(18px, 1.6vw, 24px); font-weight: 600; letter-spacing: -0.03em; color: var(--ink); font-variant-numeric: tabular-nums; }
 .band-lanes { --l: linear-gradient(var(--line), var(--line)); position: relative; height: var(--lanes); margin: 10px 0 26px; background: var(--l) 0 10%, var(--l) 0 30%, var(--l) 0 50%, var(--l) 0 70%, var(--l) 0 90%; background-size: 100% 1px; background-repeat: no-repeat; }
 .band-lanes i { position: absolute; left: clamp(10px, 1.2vw, 18px); top: var(--p); padding-right: 8px; font-style: normal; font-size: 14px; color: var(--soft); background: var(--page); transform: translateY(-50%); }
-.band-lanes b { position: absolute; z-index: 2; left: 50%; top: var(--p); padding: 7px 12px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 600; line-height: 1.25; white-space: nowrap; transform: translate(-50%, -50%) scale(0); transition: transform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1); transition-delay: calc(var(--i) * 0.17s + 0.1s); }
+.band-lanes b { position: absolute; z-index: 2; left: 50%; top: var(--p); padding: 7px 12px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 600; line-height: 1.25; white-space: nowrap; transform: translate(-50%, -50%) scale(0); transition: transform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1); transition-delay: calc(var(--i) * 0.17s + 0.22s); }
 .band-lanes em { font-style: normal; font-variant-numeric: tabular-nums; }
-[data-seen="true"] .band-lanes b { transform: translate(-50%, -50%) scale(1); }
+/* 사람이 있는 방. 밝은 칸과 어두운 칸에서 같은 뜻으로 읽히게 색을 바꾸지 않는다. */
+.band-lanes u { position: absolute; z-index: 2; left: 50%; top: var(--p); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #fff; color: #1d2326; transform: translate(-50%, -50%) scale(0); transition: transform 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) calc(var(--i) * 0.17s); }
+.band-lanes u svg { width: 18px; height: 18px; }
+[data-seen="true"] .band-lanes :is(b, u) { transform: translate(-50%, -50%) scale(1); }
 .thread { position: absolute; z-index: 1; pointer-events: none; overflow: visible; transition: clip-path 1.9s linear; }
 .thread path { fill: none; stroke: #f2553a; stroke-width: 3; vector-effect: non-scaling-stroke; }
 .thread-h { left: 0; bottom: 26px; width: 100%; height: var(--lanes); clip-path: inset(-9px 100% -9px 0); }
@@ -42,34 +47,28 @@ html { scroll-behavior: smooth; }
 .lane-head { display: none; }
 
 /* ── 정하는 법 ── */
+@property --edge { syntax: "<percentage>"; inherits: false; initial-value: 80%; }
 .how { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4.8fr); grid-template-rows: auto 1fr; overflow-x: clip; }
 .how-rain { grid-area: 1 / 1 / 3 / 3; }
 .how-rain > div { position: sticky; top: 0; height: 100svh; }
 .how h2 { grid-area: 1 / 2; position: relative; padding: clamp(96px, 12vw, 176px) var(--side) 0 16px; font-size: clamp(30px, 3.2vw, 50px); line-height: 1.25; letter-spacing: -0.04em; font-weight: 700; }
-.how-stage { grid-area: 1 / 1 / 3 / 2; position: sticky; top: 0; height: 100svh; display: grid; align-items: center; overflow: hidden; mask-image: linear-gradient(90deg, #000 80%, transparent); }
+.how-stage { grid-area: 1 / 1 / 3 / 2; position: sticky; top: 0; height: 100svh; display: grid; align-items: center; overflow: hidden; mask-image: linear-gradient(90deg, #000 var(--edge), transparent); transition: --edge 1.2s cubic-bezier(0.5, 0, 0.15, 1); }
+/* 집이 다 보이는 걸음에서는 오른쪽 끝의 글자가 흐려지지 않게 한다. */
+.how-stage:not([data-step="0"]) { --edge: 97%; }
 .how-stage .house-stage { width: min(100%, calc((100svh - 60px) * 1.25)); margin-inline: auto; }
-/* 현관을 가까이 볼 때는 화면 끝에 걸리는 다른 방 이름표를 감춘다. */
-.how-stage[data-step="3"] .house-tag:is([data-room="bathroom"], [data-room="kitchen"], [data-room="bedroom"]) { opacity: 0; }
 .how-steps { grid-area: 2 / 2; position: relative; padding-bottom: 19svh; /* 마지막 걸음에서도 집이 화면에 다 남는다 */ }
 .how-steps li { min-height: 62svh; display: flex; flex-direction: column; justify-content: center; padding: 0 var(--side) 0 16px; }
 .how-steps li:first-child { margin-top: -4svh; }
 .how-steps h3 { font-size: clamp(23px, 2vw, 32px); line-height: 1.3; letter-spacing: -0.035em; font-weight: 700; color: var(--soft); transition: color 0.4s; }
 .how-steps li[data-on="true"] h3 { color: var(--ink); }
 .how-steps p { margin-top: 12px; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.6; white-space: pre-line; text-wrap: balance; color: var(--soft); }
-.note { width: 0; height: 0; }
-.note-card { position: absolute; display: block; padding: 9px 14px; border-radius: 12px; background: #f6f2ea; color: #1c1712; font-size: 16px; font-weight: 600; line-height: 1.35; white-space: nowrap; opacity: 0; scale: 0.92; transition: opacity 0.35s, scale 0.35s; }
-.note-card::before { content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgb(255 100 67 / 0.28); }
-.note-card small { display: block; font-size: 13px; font-weight: 500; color: #6b6156; }
-.note-card[data-side="right"] { left: 20px; top: 0; transform: translateY(-50%); transform-origin: 0 50%; }
-.note-card[data-side="right"]::before { left: -24px; top: calc(50% - 4px); }
-.note-card[data-side="left"] { right: 26px; top: 0; transform: translateY(-50%); }
-.note-card[data-side="left"]::before { right: -30px; top: calc(50% - 4px); }
-.note-card[data-side="top"] { left: 0; bottom: 18px; transform: translateX(-50%); }
-.note-card[data-side="top"]::before { left: calc(50% - 4px); bottom: -22px; }
-.note-card[data-on="true"] { opacity: 1; scale: 1; transition-delay: 0.55s; }
-.note-card[data-strong="true"] { background: var(--accent); color: var(--on-accent); }
-.note-card[data-sum="true"] { font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 500; }
-.note-card[data-sum="true"] b { font-size: 24px; font-weight: 700; letter-spacing: -0.03em; }
+.sum-note { width: 0; height: 0; }
+.how-sum { display: none; }
+.sum-note > span { position: absolute; left: 12px; top: 0; padding: 0.53em 0.87em 0.6em; border-radius: 0.73em; background: rgb(19 26 43 / 0.86); font-size: clamp(12px, 1.66cqw, 15px); font-weight: 500; line-height: 1.55; white-space: nowrap; opacity: 0; transform: translate(-8px, -50%); transition: opacity 0.35s, transform 0.35s; }
+.sum-note > span[data-on="true"] { opacity: 1; transform: translate(0, -50%); }
+.sum-note span span { display: flex; justify-content: space-between; gap: 1.1em; color: var(--alarm); }
+.sum-note span span[data-plain="true"] { color: var(--ink); }
+.sum-note b { font-weight: 700; font-variant-numeric: tabular-nums; }
 .how-say { position: absolute; z-index: 4; left: 50%; bottom: 7%; width: max-content; max-width: min(480px, 76%); padding: 18px 26px; border-radius: 20px; background: #f6f2ea; color: #1c1712; font-size: 18px; font-weight: 500; line-height: 1.65; transform: translate(-50%, 16px); opacity: 0; transition: opacity 0.4s, transform 0.4s; }
 .how-say::before { content: ""; position: absolute; left: 56%; top: -13px; width: 26px; height: 14px; background: inherit; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .how-say small { display: block; margin-bottom: 2px; font-size: 13px; color: #6b6156; }
@@ -114,7 +113,7 @@ html { scroll-behavior: smooth; }
   .hero-copy p { margin-top: 12px; }
   .hero-cta { margin-top: 18px; }
   .hero-copy .hero-fact { margin-top: 14px; }
-  .hero-stage { margin: 0 -7vw -2vw -5vw; }
+  .hero-stage { margin: 0 -7vw 0 -5vw; }
   .hero-stage .house-stage { max-width: none; }
   .hero-day { padding-bottom: 18px; }
   .sec-head { grid-template-columns: 1fr; gap: 16px; }
@@ -124,7 +123,10 @@ html { scroll-behavior: smooth; }
   .band-when { padding: 0 0 0 var(--side); font-size: 14px; }
   .band-lanes { height: 100%; margin: 0 14px 0 0; background-position: 10% 0, 30% 0, 50% 0, 70% 0, 90% 0; background-size: 1px 100%; }
   .band-lanes i { display: none; }
-  .band-lanes b { left: var(--p); top: 50%; padding: 6px 10px; font-size: 14px; }
+  .band-lanes :is(b, u) { left: var(--p); top: 50%; }
+  .band-lanes b { padding: 6px 10px; font-size: 14px; }
+  .band-lanes u { width: 26px; height: 26px; }
+  .band-lanes u svg { width: 16px; height: 16px; }
   .thread-h { display: none; }
   .thread-v { display: block; top: 0; left: 96px; width: calc(100% - 110px); height: 100%; }
   .how { display: block; }
@@ -133,14 +135,13 @@ html { scroll-behavior: smooth; }
   .how-stage::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 64px; background: linear-gradient(var(--page) 12%, transparent); pointer-events: none; }
   .how-stage[data-step="4"] .house-stage { --z: 0.7 !important; --cy: 76 !important; }
   .how-stage[data-step="4"] .house-tag[data-room="living"] { opacity: 0; }
-  .how-stage { height: calc(100vw * 0.8 + 92px); margin-inline: -4vw; padding-top: 40px; align-items: start; background: var(--page); z-index: 2; mask-image: linear-gradient(#000 calc(100% - 28px), transparent); }
-  .how-stage .house-stage { width: 100%; }
+  .how-stage[data-step="4"] .house-tag[data-room="bathroom"] { margin-left: 1.8em; }
+  /* 글이 집 아래에서 읽히도록 집은 화면의 56%까지만 차지한다. */
+  .how-stage { height: min(100vw * 0.8 + 92px, 56svh); margin-inline: -4vw; padding-top: 40px; align-items: start; background: var(--page); z-index: 2; mask-image: linear-gradient(#000 calc(100% - 28px), transparent); }
+  .how-stage .house-stage { width: min(100%, (56svh - 92px) * 1.25); }
   .how-steps { padding-bottom: 0; }
   .how-steps li { min-height: 34svh; justify-content: flex-start; padding: 22px var(--side) 0; }
   .how-steps li:first-child { margin-top: 0; }
-  .note-card { padding: 6px 10px; font-size: 14px; }
-  .note-card[data-sum="true"] { font-size: 14px; }
-  .note-card[data-sum="true"] b { font-size: 18px; }
   .how-say { bottom: 30px; max-width: 84%; padding: 12px 16px; font-size: 15px; line-height: 1.55; border-radius: 16px; }
   .wall :is(th, td) { padding-block: 16px; }
   .wall :is(th, td):first-child { width: 58%; padding-right: 16px; border-right-width: 5px; }
@@ -154,4 +155,32 @@ html { scroll-behavior: smooth; }
   .papers { grid-column: 1; }
 }
 
-@media (prefers-reduced-motion: reduce) { .thread, .band-lanes b, .note-card, .how-say { transition: none; } }
+@media (max-width: 1180px) {
+  /* 집이 작게 그려지는 폭에서는 기둥 옆에 자리가 없어 셈을 집 아래 한 줄로 적는다. */
+  .sum-note { display: none; }
+  .how-sum { position: absolute; z-index: 4; left: 0; right: 0; bottom: 34px; display: flex; justify-content: center; gap: 0.5em; font-size: 15px; font-weight: 500; white-space: nowrap; color: var(--alarm); opacity: 0; transition: opacity 0.4s; }
+  .how-sum[data-on="true"] { opacity: 1; transition-delay: 0.6s; }
+  .how-sum [data-plain="true"] { color: var(--ink); }
+  .how-sum b { font-weight: 700; font-variant-numeric: tabular-nums; }
+}
+@media (min-width: 901px) and (max-width: 1180px) { .how-sum { top: calc(50% + min(25vw, (100svh - 60px) / 2) - 24px); bottom: auto; font-size: 17px; } }
+
+/* 눕힌 폰에서는 집을 왼쪽에 두고 글을 옆에서 읽는다. */
+@media (max-width: 900px) and (max-height: 500px) {
+  .how { display: grid; grid-template-columns: 1fr 1fr; }
+  .how h2 { padding: 40px var(--side) 0 20px; }
+  .how-stage { height: 100svh; margin-inline: 0; padding-top: 0; align-items: center; mask-image: none; }
+  .how-stage .house-stage { width: min(100%, (100svh - 60px) * 1.25); }
+  .how-steps li { min-height: 70svh; justify-content: center; padding: 0 var(--side) 0 20px; }
+  .how-sum { bottom: 8px; }
+  .how-say { bottom: 12px; }
+}
+/* 칸이 좁아 첫 칸의 방 이름과 사람 표시가 부딪치는 폭 */
+@media (min-width: 901px) and (max-width: 1240px) { .band:first-child .band-lanes u { left: 70%; } }
+@media (max-width: 340px) {
+  .band-lanes b { padding-inline: 7px; }
+  .band-lanes u { width: 22px; height: 22px; }
+  .band-lanes u svg { width: 14px; height: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .hero-say, .how-stage, .how-sum, .thread, .band-lanes :is(b, u), .sum-note > span, .how-say { transition: none !important; } }

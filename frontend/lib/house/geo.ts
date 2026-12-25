@@ -38,7 +38,7 @@ export const ROOM_TAG: Record<RoomId, { at: XY; side: "top" | "bottom" }> = {
   bedroom: { at: project(9.25, 8.09, 2.45), side: "top" },
   living: { at: project(2.35, -0.16, -0.3), side: "bottom" },
   entrance: { at: project(5.58, -0.66, -0.3), side: "bottom" },
-  bathroom: { at: project(9.2, -0.16, -0.3), side: "bottom" },
+  bathroom: { at: project(10.1, -0.16, -0.3), side: "bottom" },
 };
 
 type Rect = [number, number, number, number];

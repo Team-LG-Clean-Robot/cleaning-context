@@ -17,8 +17,8 @@ function status(r: RoomScore, phase: StagePhase, order: RoomId[]): string {
   return n === 0 ? "먼저" : r.mode === "quiet" ? "조용히" : "";
 }
 
-export function Decision({ sit, rooms, phase, order, title, say, open, onOpen }: {
-  sit: Situation; rooms: RoomScore[]; phase: StagePhase; order: RoomId[]; title: string; say: string; open: RoomId | null; onOpen: (id: RoomId) => void;
+export function Decision({ sit, rooms, phase, order, title, say, open, onOpen, told }: {
+  sit: Situation; rooms: RoomScore[]; phase: StagePhase; order: RoomId[]; title: string; say: string; open: RoomId | null; onOpen: (id: RoomId) => void; told: boolean;
 }) {
   // 갈 방을 순서대로 놓고, 미룬 방과 건너뛴 방은 뒤에 둔다.
   const sorted = [...rooms].sort((a, b) => {
@@ -26,7 +26,7 @@ export function Decision({ sit, rooms, phase, order, title, say, open, onOpen }:
     return rank(a) - rank(b);
   });
   return (
-    <section className="demo-say" aria-label="결정">
+    <section className="demo-say" data-told={told} aria-label="결정">
       <div aria-live="polite">
         <h2>{title}</h2>
         <p>{say}</p>

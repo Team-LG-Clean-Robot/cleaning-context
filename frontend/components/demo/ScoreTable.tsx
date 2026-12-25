@@ -1,4 +1,4 @@
-import { EVENT_IDS, EVENT_NAME, deltaOf, evidenceFor, nameOf, readSensors, type Reading, type Situation } from "@/lib/situations";
+import { EVENT_IDS, EVENT_NAME, cluesOf, deltaOf, readSensors, type Reading, type Situation } from "@/lib/situations";
 import { cleanable, skipped } from "@/lib/house/run";
 import { ROOM_BASE } from "@/lib/scoring";
 import { ROOM_IDS, ROOM_LABEL, type RoomId, type RoomScore } from "@/lib/types";
@@ -10,13 +10,7 @@ const cellsOf = (f: (id: RoomId) => number) => Object.fromEntries(ROOM_IDS.map((
 
 function rowsFor(sit: Situation, rooms: RoomScore[]): Row[] {
   const from = (source: string) => cellsOf((id) => rooms.find((r) => r.room_id === id)?.breakdown.filter((c) => c.source === source).reduce((s, c) => s + c.delta, 0) ?? 0);
-  const rows: Row[] = sit.events
-    .filter((e) => ROOM_IDS.some((id) => deltaOf(e, id) !== 0))
-    .map((e) => ({ id: e, name: nameOf(e, sit), seen: evidenceFor(e, sit), cells: from(e) }));
-  if (sit.user) {
-    const motion = readSensors(sit).filter((r) => r.id === (sit.events.includes("pre_sleep_30min") && sit.user === "bedroom" ? "bed_sensor" : "motion_sensor"));
-    rows.push({ id: "user_occupancy", name: `${ROOM_LABEL[sit.user]}에 사람`, seen: motion, cells: from("user_occupancy") });
-  }
+  const rows: Row[] = cluesOf(sit).map((c) => ({ ...c, cells: from(c.id) }));
   if (rooms.some((r) => r.breakdown.some((c) => c.source === "noise_sleep_extra"))) {
     rows.push({ id: "noise_sleep_extra", name: "조용해야 하는 방", seen: [], note: "잠들 때 소리가 가장 거슬리는 방", cells: from("noise_sleep_extra") });
   }

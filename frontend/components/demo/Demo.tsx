@@ -2,10 +2,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { HouseStage, type StagePhase } from "@/components/house/HouseStage";
 import { Rain } from "@/components/house/Rain";
+import { BEAT } from "@/components/house/Signals";
 import { usePageTint } from "@/components/house/usePageTint";
 import { NAV, type XY } from "@/lib/house/geo";
 import { buildRun, type Run } from "@/lib/house/run";
 import type { Scene } from "@/lib/house/scene";
+import { quietOf, signalsOf, type Signal } from "@/lib/house/signals";
 import { DAY, SITUATIONS, findSituation, reasonFromScores, roomsOf, sceneOf, verdict, type Situation } from "@/lib/situations";
 import type { RoomId, RoomScore } from "@/lib/types";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
@@ -15,15 +17,17 @@ import { PlayIcon, ReplayIcon } from "./icons";
 import { ScoreTable } from "./ScoreTable";
 import { Tuner } from "./Tuner";
 
-type Show = { sit: Situation; rooms: RoomScore[]; scene: Scene; run: Run };
+type Show = { sit: Situation; rooms: RoomScore[]; scene: Scene; signals: Signal[]; quiet: Signal[]; run: Run };
 
 const DEFAULT = "post_cooking";
-const DAY_HOLD_MS = 7000;
+const DAY_HOLD_MS = 8000;
 const IDLE: StagePhase = { kind: "idle", room: null, done: [], finished: false };
 
+const look = (sit: Situation) => ({ sit, rooms: roomsOf(sit), scene: sceneOf(sit), signals: signalsOf(sit), quiet: quietOf(sit) });
+
 function stage(sit: Situation, from: XY = NAV.home): Show {
-  const rooms = roomsOf(sit);
-  return { sit, rooms, scene: sceneOf(sit), run: buildRun(rooms, from) };
+  const seen = look(sit);
+  return { ...seen, run: buildRun(seen.rooms, from) };
 }
 
 const sameScores = (a: RoomScore[], b: RoomScore[]) => a.every((r, i) => r.room_id === b[i].room_id && r.final === b[i].final && r.mode === b[i].mode);
@@ -36,24 +40,29 @@ export function Demo() {
   const [still, setStill] = useState(true);
   // 움직임을 줄이도록 설정한 사람에게는 누를 때까지 로봇을 세워 둔다.
   const [calm, setCalm] = useState(false);
-  // 셈을 펼친 방. 상황을 바꿔도 펼쳐 두어 그 방의 점수가 어떻게 달라지는지 견주게 한다.
-  const [room, setRoom] = useState<RoomId | null>(null);
+  // 셈을 펼친 방. 고르지 않았으면 가장 먼저 가는 방의 셈을 보여 준다. 고른 방은 상황을 바꿔도 펼쳐 두어 점수가 어떻게 달라지는지 견주게 한다.
+  const [room, setRoom] = useState<RoomId | "none" | null>(null);
   const [lit, setLit] = useState(false);
   const [phase, setPhase] = useState<StagePhase>(IDLE);
   const [born, setBorn] = useState(DEFAULT);
   const [ready, setReady] = useState(false);
+  // 상황을 바꾸면 점수가 정해질 때까지 결정을 흐리게 둔다. 처음 열었을 때는 바로 읽히게 한다.
+  const [told, setTold] = useState(true);
+  const picked = useRef(false);
   const robot = useRef<XY>(NAV.home);
   const picks = useRef<HTMLUListElement>(null);
   const page = useRef<HTMLDivElement>(null);
-  const { sit, rooms, scene, run } = show;
+  const { sit, rooms, scene, signals, quiet, run } = show;
+  const opened = room === "none" ? null : (room ?? run.order[0] ?? null);
   usePageTint(page, scene.light);
 
   const open = (id: RoomId) => {
-    setLit(room !== id);
-    setRoom(room === id ? null : id);
+    setLit(opened !== id);
+    setRoom(opened === id ? "none" : id);
   };
 
   const choose = (next: Situation) => {
+    picked.current = true;
     setLit(false);
     setPhase(IDLE);
     setShow(stage(next, robot.current));
@@ -104,9 +113,9 @@ export function Demo() {
   const tune = (change: Partial<Situation>) => {
     setDay(null);
     const next: Situation = { ...sit, ...change, id: "custom", name: "직접 바꾼 상황", say: undefined };
-    const scored = roomsOf(next);
+    const seen = look(next);
     // 시각만 조금 옮겨 점수가 그대로면 로봇은 하던 청소를 이어 간다.
-    if (sameScores(scored, rooms)) setShow({ sit: next, rooms: scored, scene: sceneOf(next), run });
+    if (sameScores(seen.rooms, rooms)) setShow({ ...seen, run });
     else choose(next);
   };
 
@@ -155,15 +164,16 @@ export function Demo() {
 
         <div className="demo-house">
           <p className="clock">
-            <time>{sit.time}</time>
-            <span>{sit.name}</span>
+            <time data-keep>{sit.time}</time>
+            <span data-keep>{sit.name}</span>
           </p>
           <HouseStage
             key={born} scene={scene} run={run} scores={rooms} playing={!still} speed={fast || day?.playing ? 2.2 : 1.1} robot={robot}
-            onPhase={setPhase} onRoom={open} selected={lit ? room : null} priority
+            onPhase={setPhase} onRoom={open} selected={lit ? opened : null} priority
+            signals={signals} quiet={quiet} pace={still ? 0 : fast || day?.playing ? 0.4 : 0.62} onBeat={(n) => setTold(!picked.current || n >= BEAT.judged)}
             sizes="(max-width: 900px) 108vw, 60vw" label={`집 모형. ${sit.time}, ${sit.name}. ${verdict(rooms)}`}
           />
-          <div className="run-ctl">
+          <div className="run-ctl" data-keep>
             {calm && still ? (
               <button type="button" onClick={() => setStill(false)}>
                 <PlayIcon /> 로봇 움직이기
@@ -183,7 +193,7 @@ export function Demo() {
 
         <Decision
           sit={sit} rooms={rooms} phase={still ? IDLE : phase} order={run.order} title={verdict(rooms)} say={sit.say ?? reasonFromScores(sit, rooms)}
-          open={room} onOpen={open}
+          open={opened} onOpen={open} told={told}
         />
       </div>
 

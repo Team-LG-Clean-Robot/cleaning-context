@@ -28,6 +28,14 @@ function thread(vertical: boolean): string {
   }).join(" ");
 }
 
+/** 사람이 있는 방. 집이 빈 때에는 없다. */
+const Person = () => (
+  <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden>
+    <circle cx="10" cy="6" r="3.5" />
+    <path d="M3.2 17.4c0-3.8 3-6.2 6.8-6.2s6.8 2.4 6.8 6.2z" />
+  </svg>
+);
+
 export function DayStrip() {
   const [ref, seen] = useInView<HTMLDivElement>();
   const turns = BANDS.filter((b, i) => i > 0 && b.order !== BANDS[i - 1].order).length;
@@ -38,7 +46,7 @@ export function DayStrip() {
           하루에 {COUNT[turns]} 번 <br className="wide-only" />
           바뀌는 청소 순서
         </h2>
-        <p>예약 청소는 시각만 봅니다.<br />Lumos는 집에서 방금 있었던 일을 봅니다.</p>
+        <p>예약 청소는 시각만 봅니다.<br />Lumos는 사람이 있는 방과 방금 있었던 일을 봅니다.</p>
       </div>
       <div className="lane-head" aria-hidden>
         {LANES.map((id) => (
@@ -47,13 +55,14 @@ export function DayStrip() {
       </div>
       <div className="strip" ref={ref} data-seen={seen}>
         {BANDS.map(({ s, first, light }, i) => (
-          <Link key={s.id} href={`/demo?s=${s.id}`} className="mood band" data-light={light} aria-label={`${s.time} ${s.name}, ${ROOM_LABEL[first.room_id]} ${first.final}점. 데모에서 보기`} style={{ "--i": i } as CSSProperties}>
+          <Link key={s.id} href={`/demo?s=${s.id}`} className="mood band" data-light={light} aria-label={`${s.time} ${s.name}. ${s.user ? `사람은 ${ROOM_LABEL[s.user]}` : "집이 빔"}, 로봇은 ${ROOM_LABEL[first.room_id]} ${first.final}점. 데모에서 보기`} style={{ "--i": i } as CSSProperties}>
             <span className="band-when">
               <time>{s.time}</time>
               {s.name}
             </span>
             <span className="band-lanes" aria-hidden>
               {i === 0 && LANES.filter((id) => id !== first.room_id).map((id) => <i key={id} style={{ "--p": `${lane(id) * 20}%` } as CSSProperties}>{ROOM_LABEL[id]}</i>)}
+              {s.user && <u style={{ "--p": `${lane(s.user) * 20}%` } as CSSProperties}><Person /></u>}
               <b style={{ "--p": `${lane(first.room_id) * 20}%` } as CSSProperties}>
                 {ROOM_LABEL[first.room_id]} <em>{first.final}</em>
               </b>

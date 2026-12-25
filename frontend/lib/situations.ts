@@ -2,7 +2,7 @@
 // 점수는 여기 적지 않는다. 언제나 lib/scoring.ts 가 계산한다.
 import STATIC_EVENTS from "./static-events.json";
 import { scoreRooms } from "./scoring";
-import { ROOM_LABEL, type EventMeta, type RoomId, type RoomScore } from "./types";
+import { ROOM_IDS, ROOM_LABEL, type EventMeta, type RoomId, type RoomScore } from "./types";
 import { cleanable, skipped } from "./house/run";
 import { sceneFor, toMinutes, type Scene } from "./house/scene";
 
@@ -124,8 +124,8 @@ export function readSensors(s: Situation): Reading[] {
     return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
   };
   return [
-    { id: "door_lock", name: "현관문", text: has("user_returned") ? "방금 밖에서 열림" : has("user_left") ? "밖에서 잠김" : "잠김" },
-    { id: "motion_sensor", name: "움직임", text: s.user && !asleep ? ROOM_LABEL[s.user] : "없음" },
+    { id: "door_lock", name: "현관문", text: has("user_returned") ? "밖에서 열림" : has("user_left") ? "밖에서 잠김" : "잠김" },
+    { id: "motion_sensor", name: "움직임", text: s.user && !asleep ? `${ROOM_LABEL[s.user]}에 있음` : "없음" },
     { id: "induction", name: "인덕션", text: has("cooking_active") ? "1,800W로 6분째 켜짐" : has("cooking_done") ? "방금 꺼짐" : has("meal_finished") ? "40분 전에 꺼짐" : "꺼짐" },
     { id: "microwave", name: "전자레인지", text: has("cooking_active") ? "3분째 켜짐" : "꺼짐" },
     { id: "refrigerator", name: "냉장고", text: has("meal_prep") ? "한 시간에 6번 열림" : has("meal_finished") ? "한 시간에 3번 열림" : asleep ? "닫힘" : "한 시간에 1번 열림" },
@@ -174,6 +174,21 @@ export function evidenceFor(event: string, s: Situation): Reading[] {
     const r = all.get(id);
     return r ? [r] : [];
   });
+}
+
+/** 로봇이 알아챈 것 하나와 그 근거가 된 신호. id 는 점수표의 출처 이름과 같다. */
+export type Clue = { id: string; name: string; seen: Reading[] };
+
+/** 이 상황에서 점수를 바꾸는 것들. 점수표와 집 위에 뜨는 신호가 함께 쓴다. */
+export function cluesOf(s: Situation): Clue[] {
+  const out: Clue[] = s.events
+    .filter((e) => ROOM_IDS.some((id) => deltaOf(e, id) !== 0))
+    .map((e) => ({ id: e, name: nameOf(e, s), seen: evidenceFor(e, s) }));
+  if (s.user) {
+    const by = s.user === "bedroom" && s.events.includes("pre_sleep_30min") ? "bed_sensor" : "motion_sensor";
+    out.push({ id: "user_occupancy", name: `${ROOM_LABEL[s.user]}에 사람`, seen: readSensors(s).filter((r) => r.id === by) });
+  }
+  return out;
 }
 
 /* ── 점수표를 말로 ──────────────────────────────────────────── */
