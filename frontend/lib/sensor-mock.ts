@@ -59,11 +59,11 @@ const SCENARIO_OVERRIDES: ScenarioSensorConfig = {
     air_conditioner: { value: 22, label: "22°C 수면모드", active: true },
   },
   guest_incoming: {
-    calendar: { value: 1, label: "1시간 후 손님", active: true },
-    motion_sensor: { value: 1, label: "거실 감지", active: true },
+    calendar: { value: 1, label: "2시간 뒤 손님", active: true },
+    motion_sensor: { value: 0, label: "감지 없음", active: false },
     door_lock: { value: 0, label: "잠김", active: false },
     air_conditioner: { value: 23, label: "23°C 가동", active: true },
-    tv: { value: 45, label: "45분째 켜짐", active: true },
+    tv: { value: 0, label: "꺼짐", active: false },
     weather_api: { value: 0, label: "맑음", active: false },
   },
   morning_quick_clean: {

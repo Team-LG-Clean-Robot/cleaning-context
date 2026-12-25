@@ -111,7 +111,7 @@ final_score(room) = base_score(room)
 
 `test_scoring.py`의 `EXPECTED_SCORES`와 1:1 일치. base(§2) + event(§3) + modifier(§4) 합산.
 
-### 1. 비 오는 날 귀가 — 20:30, 취침 23:00, 사용자 거실
+### 1. 비 오는 날 귀가 — 21:00, 취침 23:00, 사용자 거실
 `rain · user_returned · pre_sleep_2h`, `user_location=living`
 - 현관: 22 + 25 + 15 = **62** (normal)
 - 주방: 28 = **28** (normal) · 욕실: 18 = **18** (normal)

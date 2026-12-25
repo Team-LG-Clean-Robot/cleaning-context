@@ -1,7 +1,7 @@
 {
   "rainy_return": {
     "scenario_id": "rainy_return",
-    "context_summary": "비 오는 날 귀가 · 시각 20:30 · 취침예정 23:00",
+    "context_summary": "비 오는 날 귀가 · 시각 21:00 · 취침예정 23:00",
     "rooms": [
       {
         "room_id": "entrance",

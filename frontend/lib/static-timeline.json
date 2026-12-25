@@ -15,7 +15,7 @@
           },
           {
             "source": "pre_sleep_30min",
-            "label_ko": "취침 30분 이내",
+            "label_ko": "수면 중",
             "delta": 15,
             "axis": "opportunity"
           }
@@ -37,7 +37,7 @@
         ],
         "final": 28,
         "mode": "quiet",
-        "exclusion_reason": "취침 임박 — 저소음 모드"
+        "exclusion_reason": "수면 중 — 저소음 모드"
       },
       {
         "room_id": "living",
@@ -51,14 +51,14 @@
           },
           {
             "source": "pre_sleep_30min",
-            "label_ko": "취침 30분 이내",
+            "label_ko": "수면 중",
             "delta": 5,
             "axis": "opportunity"
           }
         ],
         "final": 25,
         "mode": "quiet",
-        "exclusion_reason": "취침 임박 — 저소음 모드"
+        "exclusion_reason": "수면 중 — 저소음 모드"
       },
       {
         "room_id": "entrance",
@@ -87,7 +87,7 @@
           },
           {
             "source": "pre_sleep_30min",
-            "label_ko": "취침 30분 이내",
+            "label_ko": "수면 중",
             "delta": -40,
             "axis": "opportunity"
           },
@@ -99,14 +99,14 @@
           },
           {
             "source": "noise_sleep_extra",
-            "label_ko": "취침 전 소음에 민감",
+            "label_ko": "자는 동안 소음에 민감",
             "delta": -10,
             "axis": "opportunity"
           }
         ],
         "final": -58,
         "mode": "excluded",
-        "exclusion_reason": "취침 30분 이내 (-40)"
+        "exclusion_reason": "수면 중 (-40)"
       }
     ],
     "explanation": "사용자가 자고 있어 침실은 제외합니다. 소음에 덜 민감한 욕실부터 청소하고, 주방과 거실은 저소음 모드로 청소합니다.",

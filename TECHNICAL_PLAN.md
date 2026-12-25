@@ -224,7 +224,7 @@ opportunity_score = Σ timing.delta
 
 **v2 공간 기본값**: 현관 22 · 거실 20 · 주방 28 · 침실 12 · 욕실 18 (noise_sensitivity 2·5·4·9·3)
 
-**① 비 오는 날 귀가** — 20:30 · `rain · user_returned · pre_sleep_2h` · 사용자 거실
+**① 비 오는 날 귀가** — 21:00 · `rain · user_returned · pre_sleep_2h` · 사용자 거실
 
 | 공간 | Need (base + 더러움) | Opportunity (취침·점유) | 최종 | 모드 |
 |---|:-:|:-:|:-:|:-:|

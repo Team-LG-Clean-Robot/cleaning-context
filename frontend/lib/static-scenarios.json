@@ -3,7 +3,7 @@
     "id": "rainy_return",
     "name_ko": "비 오는 날 귀가",
     "description": "비 오는 저녁에 귀가, 23:00 취침 예정",
-    "current_time": "20:30",
+    "current_time": "21:00",
     "sleep_time": "23:00",
     "user_location": "living",
     "active_events": [
@@ -37,7 +37,7 @@
   {
     "id": "guest_incoming",
     "name_ko": "손님 방문 예정",
-    "description": "2시간 뒤 손님 도착, 거실·현관은 청소한 지 오래됨",
+    "description": "2시간 뒤 손님 도착, 손님을 맞을 거실부터 청소",
     "current_time": "17:00",
     "sleep_time": "23:00",
     "user_location": null,

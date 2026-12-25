@@ -130,7 +130,7 @@
     "id": "rainy_return",
     "name_ko": "비 오는 날 귀가",
     "description": "사용자가 비 오는 저녁 귀가, 취침 2시간 후",
-    "current_time": "20:30",
+    "current_time": "21:00",
     "sleep_time": "23:00",
     "user_location": null,
     "active_events": ["rain", "user_returned", "pre_sleep_2h"],

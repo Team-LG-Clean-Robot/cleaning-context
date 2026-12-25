@@ -338,7 +338,7 @@ final_score(room)
 
 조건:
 
-- `current_time = 20:30`, `sleep_time = 23:00`
+- `current_time = 21:00`, `sleep_time = 23:00`
 - `user_room = living` (귀가 후 거실로 이동해 머무는 중)
 - 활성 이벤트: `rain`, `user_returned`, `pre_sleep_2h`
 

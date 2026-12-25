@@ -124,6 +124,10 @@ export function PipelinePanel({ response, scenarioId, events }: Props) {
 
   const sorted = [...response.rooms].sort((a, b) => b.final - a.final);
   const topRoom = sorted[0];
+  // 점수 내역에 나온 상황만 모은다. 화면의 「추론」과 「점수 계산」이 같은 것을 말하게 한다.
+  const usedEvents = [
+    ...new Set(response.rooms.flatMap((r) => r.breakdown.map((c) => c.source))),
+  ].filter((id) => events?.some((e) => e.id === id));
 
   return (
     <section className="space-y-4">
@@ -153,15 +157,14 @@ export function PipelinePanel({ response, scenarioId, events }: Props) {
       {/* Step 2: ML 사용자 위치 추정 + 룰 맥락 (박주상 v3) */}
       <StepCard step={1} icon={<ChipIcon className="w-4 h-4" />} title="추론: 지금 무슨 상황인지 판별" visible={visibleStep >= 1}>
         <div className="flex flex-wrap gap-1.5">
-          {response.inferred_events.map((ev) => (
-            <Tag key={ev.event_id} color={ev.source === "ml" ? "purple" : "blue"}>
-              {ev.source === "ml" ? "AI" : "규칙"} {eventLabel(ev.event_id)}
-              <span className="font-mono">{(ev.confidence * 100).toFixed(0)}%</span>
+          {usedEvents.map((id) => (
+            <Tag key={id} color="blue">
+              {eventLabel(id)}
             </Tag>
           ))}
         </div>
         <p className="text-[10px] text-text-muted mt-2">
-          사용자 위치는 AI가 추정하고, 그 외 상황은 정해진 규칙으로 판별합니다
+          센서 신호와 시각을 정해진 규칙에 맞춰 보고, 점수에 쓸 상황을 고릅니다
         </p>
       </StepCard>
 
