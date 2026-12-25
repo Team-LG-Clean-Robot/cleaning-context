@@ -1,10 +1,10 @@
 import Link from "next/link";
 
 const DRAWN = [
-  { file: "0514", when: "5월 14일", text: "방마다 점수를 색으로 칠했습니다." },
-  { file: "0526", when: "5월 26일", text: "실제 집 같은 도면에 로봇을 올렸습니다." },
-  { file: "0530", when: "5월 30일", text: "로봇이 문을 지나다니게 했습니다." },
-  { file: "1226", when: "12월 26일", text: "집을 입체로 다시 지었습니다." },
+  { file: "0514", when: "5월 14일", text: "점수를 색으로 칠한 평면도" },
+  { file: "0526", when: "5월 26일", text: "실제 집 같은 도면에 올린 로봇" },
+  { file: "0530", when: "5월 30일", text: "문을 지나다니는 로봇" },
+  { file: "1226", when: "12월 26일", text: "입체로 다시 지은 집" },
 ];
 
 const TEAM = [
@@ -20,7 +20,7 @@ export function Made() {
   return (
     <section className="mood made" data-light="morning" id="made" aria-labelledby="made-title">
       <div className="sec-head">
-        <h2 id="made-title">같은 저녁을 네 번 그렸습니다</h2>
+        <h2 id="made-title">네 번 그려 본 같은 저녁</h2>
         <p>2026년 5월, 성균관대 RISE와 LG전자의 가전 멘토링에서 시작했습니다.</p>
       </div>
       <ol className="drawn">
@@ -37,11 +37,11 @@ export function Made() {
       </ol>
       <div className="story">
         <div>
-          <h3>멘토의 말을 듣고 방향을 바꿨습니다</h3>
+          <h3>멘토의 말을 듣고 바꾼 두 가지</h3>
           <p>상황을 사람이 입력하는 대신 센서가 알아채게 했습니다. <br className="wide-only" />기록을 집 안에 두기로 한 것도 이때입니다.</p>
         </div>
         <div>
-          <h3>사람이 있는 방은 모델이 맞힙니다</h3>
+          <h3>사람이 있는 방을 맞히는 모델</h3>
           <p>
             <a href="https://zenodo.org/records/15708568">공개된 생활 데이터</a>로 만들어, 시험용 1만 2천 건에서 <span className="nowrap">98.9%를</span> 맞혔습니다.
           </p>

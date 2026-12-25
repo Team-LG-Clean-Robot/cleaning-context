@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { cleaningOrder } from "@/lib/house/run";
 import { DAY, roomsOf, sceneOf } from "@/lib/situations";
 import { ROOM_LABEL, type RoomId } from "@/lib/types";
 import { useInView } from "./useInView";
@@ -11,7 +12,7 @@ const lane = (id: RoomId) => LANES.indexOf(id) + 0.5;
 const BANDS = DAY.map((s) => {
   const rooms = roomsOf(s);
   const first = rooms.find((r) => (r.mode === "normal" || r.mode === "quiet") && r.final > 0) ?? rooms[0];
-  return { s, first, light: sceneOf(s).light };
+  return { s, first, order: cleaningOrder(rooms).map((r) => r.room_id).join(), light: sceneOf(s).light };
 });
 
 const COUNT = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟", "아홉"];
@@ -29,13 +30,13 @@ function thread(vertical: boolean): string {
 
 export function DayStrip() {
   const [ref, seen] = useInView<HTMLDivElement>();
-  const turns = BANDS.filter((b, i) => i > 0 && b.first.room_id !== BANDS[i - 1].first.room_id).length;
+  const turns = BANDS.filter((b, i) => i > 0 && b.order !== BANDS[i - 1].order).length;
   return (
     <section className="mood day" data-light="day" id="day" aria-labelledby="day-title">
       <div className="sec-head">
         <h2 id="day-title">
-          하루 동안 <br className="wide-only" />
-          먼저 갈 방이 {COUNT[turns]} 번 바뀝니다
+          하루에 {COUNT[turns]} 번 <br className="wide-only" />
+          바뀌는 청소 순서
         </h2>
         <p>예약 청소는 시각만 봅니다.<br />Lumos는 집에서 방금 있었던 일을 봅니다.</p>
       </div>

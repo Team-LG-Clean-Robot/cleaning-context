@@ -18,28 +18,28 @@ type Step = { title: string; body: string; close: { at: XY; zoom: number } | nul
 
 const STEPS: Step[] = [
   {
-    title: "문이 열립니다",
+    title: "문이 열린 순간",
     body: "밤 9시, 젖은 신발로 집에 들어옵니다.",
     close: { at: [5.3, 1.5], zoom: 2.1 },
   },
   {
-    title: "무슨 일인지 알아챕니다",
-    body: "센서 12가지와 시계로 집 안 상황을 읽습니다.",
+    title: "지금 집 안의 상황",
+    body: "센서 12가지와 시계로 알아챕니다.",
     close: { at: [4.2, 1.9], zoom: 1.6 },
   },
   {
-    title: "방마다 점수를 매깁니다",
+    title: "방마다 매긴 점수",
     body: "젖은 현관은 62점, 사람이 쉬는 거실은 15점입니다.",
     close: null,
   },
   {
-    title: "점수가 높은 방부터 갑니다",
+    title: "점수가 높은 방부터",
     body: "현관이 먼저입니다.\n거실은 30분 뒤에 가고, 침실은 건너뜁니다.",
     close: { at: [5.6, 2.3], zoom: 1.75 },
   },
   {
-    title: "왜 그랬는지 말합니다",
-    body: "순서는 규칙이 정하고,\nAI는 까닭을 말로 옮기기만 합니다.",
+    title: "현관부터 간 이유",
+    body: "순서는 규칙이 정하고,\nAI는 이유를 말로 옮기기만 합니다.",
     close: { at: [5, 3.1], zoom: 0.86 },
   },
 ];

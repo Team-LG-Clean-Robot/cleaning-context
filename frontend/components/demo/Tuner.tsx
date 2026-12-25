@@ -36,7 +36,7 @@ export function Tuner({ sit, onChange }: { sit: Situation; onChange: (c: Partial
             onChange({ time: clock(m), events: withSleep(sit.events, m, toMinutes(sit.sleep), sit.user) });
           }}
         />
-        <small>잠드는 시각은 {sit.sleep}로 둡니다.</small>
+        <small>잠드는 시각 {sit.sleep} 기준</small>
       </label>
       <fieldset>
         <legend>사람이 있는 곳</legend>

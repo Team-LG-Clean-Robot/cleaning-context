@@ -50,21 +50,21 @@ export function Hero() {
             비가 오면 현관부터.
           </h1>
           <p>
-            Lumos는 생활 맥락 로봇청소기입니다.
+            집 안 상황을 보고 어디부터 청소할지 정하는
             <br />
-            집 안 상황을 보고 어디부터 청소할지 정합니다.
+            생활 맥락 로봇청소기 Lumos
           </p>
           <div className="hero-cta">
             <Link href="/demo" className="btn btn-main">직접 해 보기</Link>
-            <a href="#how" className="btn btn-sub">어떻게 정하나</a>
+            <a href="#how" className="btn btn-sub">정하는 법 보기</a>
           </div>
-          <p className="hero-fact">대학생 네 명이 만든 시뮬레이터입니다.</p>
+          <p className="hero-fact">대학생 네 명이 만든 시뮬레이터</p>
         </div>
         <div className="hero-stage">
           <HouseStage
             scene={m.scene} run={run} scores={m.rooms} playing={moving} speed={1.15} priority
             sizes="(max-width: 900px) 112vw, 66vw"
-            label={`집 모형. ${m.time}, ${m.name}. ${m.line} ${m.why}`}
+            label={`집 모형. ${m.time}, ${m.name}. ${m.line}. ${m.why}`}
           />
         </div>
       </div>

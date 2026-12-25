@@ -14,7 +14,7 @@ html { scroll-behavior: smooth; }
 .hero-stage .house-stage { max-width: calc((100svh - 190px) * 1.36); margin-inline: auto; }
 .hero-day { position: relative; z-index: 2; padding: 0 var(--side) 26px; }
 .hero-say { margin-bottom: 16px; font-size: 17px; line-height: 1.5; }
-.hero-say strong { font-weight: 700; }
+.hero-say strong { margin-right: 0.4em; font-weight: 700; }
 .hero-say span { color: var(--soft); }
 
 /* ── 구역의 머리 ── */

@@ -13,7 +13,7 @@ const sans = localFont({
 });
 
 const TITLE = "Lumos | 생활 맥락 로봇청소기";
-const DESCRIPTION = "집 안 상황을 보고 어디부터 청소할지 정하는 로봇청소기 시뮬레이터입니다.";
+const DESCRIPTION = "집 안 상황을 보고 어디부터 청소할지 정하는 로봇청소기 시뮬레이터";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),

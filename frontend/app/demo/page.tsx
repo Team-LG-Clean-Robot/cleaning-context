@@ -3,7 +3,7 @@ import { Demo } from "@/components/demo/Demo";
 import { SHARE } from "@/lib/site";
 import "./demo.css";
 
-const DESCRIPTION = "상황을 고르면 로봇청소기가 어느 방부터 가는지, 왜 그런지 바로 보입니다.";
+const DESCRIPTION = "상황을 고르면 바로 보이는 청소 순서와 그 이유";
 
 export const metadata: Metadata = {
   title: "데모",

@@ -8,7 +8,7 @@ export function Privacy() {
   return (
     <section className="mood wall" data-light="late" aria-labelledby="wall-title">
       <div className="sec-head">
-        <h2 id="wall-title">집 안의 기록은 집 안에 둡니다</h2>
+        <h2 id="wall-title">집 안에만 두는 기록</h2>
         <p>밖으로는 ‘막 들어옴’ 같은 결과만 보내도록 설계했습니다. <br />실제 기기에서는 아직 돌려 보지 못했습니다.</p>
       </div>
       <table>

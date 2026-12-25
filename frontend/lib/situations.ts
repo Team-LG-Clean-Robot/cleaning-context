@@ -184,7 +184,7 @@ export const topic = (w: string) => `${w}${hasFinal(w) ? "은" : "는"}`;
 /** 화면 맨 앞에 크게 쓰는 결정 한 줄. */
 export function verdict(rooms: RoomScore[]): string {
   const first = rooms.find(cleanable);
-  return first ? `${ROOM_LABEL[first.room_id]}부터 청소합니다.` : "지금은 청소하지 않습니다.";
+  return first ? `${ROOM_LABEL[first.room_id]}부터 청소` : "지금 갈 방 없음";
 }
 
 const WHY_UP: Record<string, string> = {

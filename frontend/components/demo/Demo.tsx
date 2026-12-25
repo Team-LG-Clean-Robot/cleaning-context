@@ -118,9 +118,9 @@ export function Demo() {
       <div className="demo-main">
         <section className="demo-pick" aria-label="상황">
           <h1>
-            상황을 고르면
+            상황마다
             <br />
-            청소 순서가 바뀝니다
+            달라지는 청소 순서
           </h1>
           <div className="tabs" role="tablist" aria-label="상황을 정하는 방법">
             {([["pick", "고르기"], ["tune", "직접 바꾸기"]] as const).map(([id, name]) => (

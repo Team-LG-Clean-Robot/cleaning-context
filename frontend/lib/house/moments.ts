@@ -2,11 +2,11 @@
 import { findSituation, roomsOf, sceneOf, type Situation } from "@/lib/situations";
 
 const PICK: { id: string; line: string; why: string }[] = [
-  { id: "morning_quick_clean", line: "침실부터 청소합니다.", why: "집이 비었습니다." },
-  { id: "package_after_delivery", line: "현관부터 청소합니다.", why: "택배 상자를 들여놓았습니다." },
-  { id: "post_cooking", line: "주방부터 청소합니다.", why: "인덕션이 막 꺼졌습니다." },
-  { id: "rainy_return", line: "현관부터 청소합니다.", why: "젖은 신발로 막 들어왔습니다." },
-  { id: "pre_sleep", line: "욕실부터 청소합니다.", why: "곧 잠들 시간이라 침실은 건너뜁니다." },
+  { id: "morning_quick_clean", line: "침실부터 청소", why: "집이 비었습니다." },
+  { id: "package_after_delivery", line: "현관부터 청소", why: "택배 상자를 들여놓았습니다." },
+  { id: "post_cooking", line: "주방부터 청소", why: "인덕션이 막 꺼졌습니다." },
+  { id: "rainy_return", line: "현관부터 청소", why: "젖은 신발로 막 들어왔습니다." },
+  { id: "pre_sleep", line: "욕실부터 청소", why: "곧 잠들 시간이라 침실은 건너뜁니다." },
 ];
 
 export const MOMENTS = PICK.map((p) => {
