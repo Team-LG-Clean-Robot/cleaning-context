@@ -15,7 +15,7 @@ export function DashboardHeader() {
             생활 맥락 로봇청소기
           </h1>
           <p className="text-[12px] text-text-muted mt-0.5">
-            럭키 금성 · LG전자 가전 멘토링 트랙
+            LG전자 가전 멘토링 트랙 팀 프로젝트
           </p>
         </div>
       </div>

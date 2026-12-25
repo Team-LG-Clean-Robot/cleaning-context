@@ -12,7 +12,7 @@ export const GROUNDED_SUGGESTIONS = [
 
 export const GENERAL_SUGGESTIONS = [
   "이 시뮬레이터는 어떻게 동작해?",
-  "점수 계산과 설명은 어떻게 나눠져 있어?",
+  "점수 계산과 설명은 각각 무엇이 맡아?",
   "어떤 시나리오가 있어?",
 ] as const;
 
@@ -176,7 +176,7 @@ function scenarioList(): string {
 const GENERAL_ANSWERS: Record<(typeof GENERAL_SUGGESTIONS)[number], () => string> = {
   "이 시뮬레이터는 어떻게 동작해?": () =>
     "시간, 날씨, 생활 상황, 사용자 위치를 바탕으로 방마다 청소 우선순위 점수를 매깁니다. 점수에 따라 청소 순서를 정하고, 상황에 맞춰 저소음·지연·제외를 판단한 뒤 그 이유를 말로 설명합니다.",
-  "점수 계산과 설명은 어떻게 나눠져 있어?": () =>
+  "점수 계산과 설명은 각각 무엇이 맡아?": () =>
     "점수는 정해진 규칙으로만 계산해서 같은 입력에는 항상 같은 순서가 나옵니다. AI는 점수를 바꾸지 않고, 계산된 점수표를 말로 풀어 설명하는 일만 맡습니다.",
   "어떤 시나리오가 있어?": scenarioList,
 };

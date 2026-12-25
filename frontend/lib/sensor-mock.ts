@@ -23,7 +23,7 @@ const BASE_SENSORS: Omit<SensorState, "value" | "label" | "active">[] = [
   { id: "motion_sensor", name_ko: "모션 센서", room: "living", icon: "👁️", unit: "", noiseRange: 0 },
   { id: "humidity_bath", name_ko: "욕실 습도", room: "bathroom", icon: "💧", unit: "%", noiseRange: 1.5 },
   { id: "smart_speaker", name_ko: "스마트 스피커", room: "living", icon: "🔊", unit: "", noiseRange: 0 },
-  { id: "weather_api", name_ko: "날씨 API", room: "external", icon: "🌤️", unit: "", noiseRange: 0 },
+  { id: "weather_api", name_ko: "날씨", room: "external", icon: "🌤️", unit: "", noiseRange: 0 },
   { id: "calendar", name_ko: "캘린더", room: "external", icon: "📅", unit: "", noiseRange: 0 },
 ];
 
