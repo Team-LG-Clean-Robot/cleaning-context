@@ -96,7 +96,7 @@ html { scroll-behavior: smooth; }
 .drawn h3 { margin-top: 20px; font-size: clamp(18px, 1.5vw, 22px); font-weight: 700; letter-spacing: -0.02em; }
 .drawn p { margin-top: 4px; font-size: 17px; line-height: 1.65; color: var(--soft); }
 .story { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; padding: clamp(64px, 7vw, 104px) var(--side); }
-.story h3, .team h3 { font-size: clamp(22px, 1.9vw, 28px); line-height: 1.35; font-weight: 700; letter-spacing: -0.03em; }
+.story h3, .team h3 { text-wrap: balance; font-size: clamp(22px, 1.9vw, 28px); line-height: 1.35; font-weight: 700; letter-spacing: -0.03em; }
 .story a { text-decoration: underline; text-underline-offset: 4px; }
 .story p { margin-top: 12px; max-width: 30em; font-size: 17px; line-height: 1.65; text-wrap: pretty; color: var(--soft); }
 .nowrap { white-space: nowrap; }

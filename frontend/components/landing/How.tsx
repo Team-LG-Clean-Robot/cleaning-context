@@ -10,7 +10,7 @@ import { buildRun } from "@/lib/house/run";
 import type { Scene } from "@/lib/house/scene";
 import { quietOf, signalsOf, type Signal } from "@/lib/house/signals";
 import { cluesOf, findSituation, roomsOf, sceneOf, type Clue, type Situation } from "@/lib/situations";
-import type { RoomId, RoomScore } from "@/lib/types";
+import { ROOM_LABEL, type RoomId, type RoomScore } from "@/lib/types";
 
 const SIT = findSituation("rainy_return") as Situation;
 const ROOMS = roomsOf(SIT);
@@ -24,7 +24,9 @@ const clue = (id: string) => CLUES.find((c) => c.id === id)?.name ?? "";
 const BED = CLUES.find((c) => c.id === "pre_sleep_2h") as Clue;
 // 시계는 로봇 안에 있어 로봇 자리에 켠다
 const CLOCK: Signal = { ...BED.seen[0], at: NAV.home, z: 0.1, side: "left", means: [BED.name] };
-const HEARD = [...signalsOf(SIT), CLOCK];
+// 움직임 센서는 잡힌 방들만 알린다. 그 가운데 사람이 있는 방은 규칙이 아니라 위치 모델이 짐작한다.
+const MOVED = `${ROOM_LABEL.entrance}, ${ROOM_LABEL[SIT.user as RoomId]}`;
+const HEARD: Signal[] = [...signalsOf(SIT).map((s) => (s.id === "motion_sensor" ? { ...s, text: MOVED, model: "위치" } : s)), CLOCK];
 const DOOR = HEARD.filter((s) => s.id === "door_lock");
 const QUIET = quietOf(SIT);
 
@@ -55,7 +57,7 @@ const STEPS: Step[] = [
   },
   {
     title: "로봇에게 모이는 신호",
-    body: "집 안 센서 10가지에 날씨, 일정, 시계를 더해\n지금 상황을 알아챕니다.",
+    body: "집 안 센서 10가지에 날씨, 일정, 시계를 더해\n지금 상황을 알아챕니다.\n사람이 있는 방은 위치 모델이 짐작합니다.",
     close: null,
   },
   {
@@ -70,7 +72,7 @@ const STEPS: Step[] = [
   },
   {
     title: "현관부터 간 이유",
-    body: "순서는 규칙이 정하고,\nAI는 이유를 말로 옮기기만 합니다.",
+    body: "순서는 규칙이 정하고,\n생성형 AI는 이유를 말로 옮기기만 합니다.",
     close: { at: [5, 3.1], zoom: 0.86 },
   },
 ];

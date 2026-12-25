@@ -12,6 +12,8 @@ export type Signal = Spot & {
   text: string;
   /** 이 신호로 알아챈 상황의 이름 */
   means: string[];
+  /** 규칙이 아니라 학습한 모델이 알아챈 것이면, 그 모델이 맞히는 것 */
+  model?: string;
 };
 
 // 집 모형에서 그 기기가 서 있는 자리(m). 날씨와 일정은 집 밖에서 오는 소식이라 담 너머에 둔다.

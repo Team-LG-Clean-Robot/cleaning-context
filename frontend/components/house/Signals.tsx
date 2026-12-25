@@ -179,7 +179,12 @@ export function SignalPins({ signals, quiet, beat, names, means, view }: { signa
         <Pin key={s.id} at={s.at} z={s.z} className="sig">
           <span className="sig-card" data-sig={s.id} data-side={sides[s.id] ?? s.side} data-bare={sides[s.id] === null} data-on={beat >= BEAT.seen} style={{ "--i": i } as CSSProperties} aria-hidden>
             <span>{s.name} <b>{s.text}</b></span>
-            {means && <em data-on={beat >= BEAT.judged}>{s.means.join(", ")}</em>}
+            {means && (
+              <em data-on={beat >= BEAT.judged}>
+                {s.model && <i data-on={beat >= BEAT.sent}><span>{s.model} </span>모델</i>}
+                <span>{s.means.join(", ")}</span>
+              </em>
+            )}
           </span>
         </Pin>
       ))}
