@@ -416,15 +416,16 @@ export function Simulator() {
   const [detailRoom, setDetailRoom] = useState<RoomScore | null>(null);
 
   // 데모 청소 진행 상태 — HouseMap이 전달, 우측 카드가 실시간 반영
-  const [live, setLive] = useState<{ room: RoomId | null; scores: RoomScore[] }>({
+  const [live, setLive] = useState<{ room: RoomId | null; target: RoomId | null; scores: RoomScore[] }>({
     room: null,
+    target: null,
     scores: [],
   });
   const lastRoomRef = useRef<RoomId | null>(null);
   // 시나리오 선택 시 기본 정지 — 사용자가 재생을 눌러야 로봇이 움직인다
   const [presetPlaying, setPresetPlaying] = useState(false);
   const handleCleaningState = useCallback(
-    (s: { room: RoomId | null; scores: RoomScore[] }) => {
+    (s: { room: RoomId | null; target: RoomId | null; scores: RoomScore[] }) => {
       if (s.room) lastRoomRef.current = s.room;
       setLive(s);
     },
@@ -454,11 +455,12 @@ export function Simulator() {
   const scenarioKey = effectiveResponse?.scenario_id ?? null;
   useEffect(() => {
     lastRoomRef.current = null;
-    setLive({ room: null, scores: [] });
+    setLive({ room: null, target: null, scores: [] });
     setPresetPlaying(false);
   }, [scenarioKey]);
 
-  const currentRoom = live.room ?? lastRoomRef.current;
+  // 하루 시뮬레이션은 점수가 계속 변하므로 큰 글씨가 늘 1순위를 따르게 한다(null 이면 1순위를 쓴다)
+  const currentRoom = isTimeline ? null : live.room ?? live.target ?? lastRoomRef.current;
   const liveScores = live.scores.length ? live.scores : effectiveResponse?.rooms ?? [];
 
 

@@ -12,7 +12,7 @@ type Props = {
   /** 시나리오 미선택(기본 오염도) 상태 — 로봇 정지 + 먼지 숨김 + 히트맵 base 대비 강화 */
   staticBase?: boolean;
   /** 청소 진행 상태를 상위로 노출 — 현재 청소 중인 방 + 실시간 점수 */
-  onCleaningStateChange?: (s: { room: RoomId | null; scores: RoomScore[] }) => void;
+  onCleaningStateChange?: (s: { room: RoomId | null; target: RoomId | null; scores: RoomScore[] }) => void;
   /** 재생 중 여부 — 컨트롤 가능 모드(시나리오 선택)에서 로봇 진행 제어 */
   playing?: boolean;
   /** 전달되면 재생·정지 버튼을 노출하고, false일 때 로봇을 정지(현재 위치 유지) */
@@ -151,7 +151,7 @@ function activeDustIds(pool: Dust[], roomScores: RoomScore[]): Set<string> {
 }
 
 /* ── 로봇 이동 훅 ── */
-type RobotOut = { pos: Pt; durationMs: number; cleaning: boolean; cleaningRoom: RoomId | null };
+type RobotOut = { pos: Pt; durationMs: number; cleaning: boolean; cleaningRoom: RoomId | null; targetRoom: RoomId | null };
 
 function pickNextRoom(
   roomScores: RoomScore[],
@@ -185,6 +185,8 @@ function useRobotMotion(
   const [durationMs, setDurationMs] = useState(0);
   const [cleaning, setCleaning] = useState(false);
   const [cleaningRoom, setCleaningRoom] = useState<RoomId | null>(null);
+  // 지금 향하고 있는 방 — 이동 중에도 화면이 지난 방을 가리키지 않게 한다
+  const [targetRoom, setTargetRoom] = useState<RoomId | null>(null);
   const currentRoom = useRef<RoomId>("entrance");
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const cancelledRef = useRef(false);
@@ -224,6 +226,7 @@ function useRobotMotion(
     if (!hasRooms || !roomScores) {
       setPos(IDLE);
       setDurationMs(0);
+      setTargetRoom(null);
       currentRoom.current = "entrance";
       return;
     }
@@ -245,6 +248,7 @@ function useRobotMotion(
     function scheduleRoom() {
       if (cancelledRef.current) return;
       const next = pickNextRoom(roomScoresRef.current!, dustRef.current, hiddenRef.current);
+      setTargetRoom(next);
       if (!next) { setCleaning(false); setCleaningRoom(null); return; }
 
       activeTarget.current = next;
@@ -314,7 +318,7 @@ function useRobotMotion(
     }
   }, [paused]);
 
-  return { pos, durationMs: paused ? 0 : durationMs, cleaning: paused ? false : cleaning, cleaningRoom: paused ? null : cleaningRoom };
+  return { pos, durationMs: paused ? 0 : durationMs, cleaning: paused ? false : cleaning, cleaningRoom: paused ? null : cleaningRoom, targetRoom };
 }
 
 /* ── 먼지 제거 훅: 로봇이 먼지에 접촉(반경 내) 하면 제거 ── */
@@ -545,7 +549,7 @@ export function HouseMap({ rooms, userLocation, onRoomClick, paused = false, cur
   );
 
   const [hiddenDust, setHiddenDustRaw] = useState<Set<string>>(new Set());
-  const { pos: robotPos, durationMs, cleaningRoom } = useRobotMotion(
+  const { pos: robotPos, durationMs, cleaningRoom, targetRoom } = useRobotMotion(
     hasScenario && !staticBase ? rooms! : null, dust, hiddenDust, effectivePaused,
     timeline ? activeKeyframeIndex : undefined, speed,
   );
@@ -564,8 +568,8 @@ export function HouseMap({ rooms, userLocation, onRoomClick, paused = false, cur
 
   // 청소 진행 상태(현재 방 + 실시간 점수)를 상위로 전달 — 우측 카드 인터랙티브 갱신
   useEffect(() => {
-    onCleaningStateChange?.({ room: cleaningRoom, scores: displayScores ?? [] });
-  }, [cleaningRoom, displayScores, onCleaningStateChange]);
+    onCleaningStateChange?.({ room: cleaningRoom, target: targetRoom, scores: displayScores ?? [] });
+  }, [cleaningRoom, targetRoom, displayScores, onCleaningStateChange]);
 
   return (
     <div className="relative">

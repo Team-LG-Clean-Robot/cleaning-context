@@ -64,7 +64,7 @@ export function RoomDetail({ room, onClose }: Props) {
   const badge = MODE_BADGE[room.mode];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 backdrop-blur-sm animate-[fadeIn_0.15s_ease]">
+    <div className="fixed inset-0 z-50 m-0 flex items-center justify-center bg-black/20 backdrop-blur-sm animate-[fadeIn_0.15s_ease]">
       <div
         ref={ref}
         className="bg-surface-base border border-border-default rounded-xl shadow-lg max-w-sm w-full mx-4 p-5 space-y-4 animate-[slideUp_0.2s_ease]"
