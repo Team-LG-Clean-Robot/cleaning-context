@@ -12,7 +12,7 @@
   <a href="./ROADMAP.md">4주 회고</a>
 </p>
 
-![Lumos 소개 페이지. 저녁 불이 켜진 집 모형에서 로봇이 주방부터 청소한다](./docs/assets/lumos-landing.jpg)
+![Lumos 소개 페이지. 인덕션이 꺼지고 사람이 거실에 있는 것을 알아챈 로봇이 주방부터 청소한다](./docs/assets/lumos-landing.jpg)
 
 ![Lumos 데모 페이지. 비 오는 밤에 돌아온 상황을 고르면 현관이 62점으로 먼저가 된다](./docs/assets/lumos-demo.jpg)
 

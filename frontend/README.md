@@ -15,7 +15,8 @@ pnpm typecheck
 - `components/house/HouseStage.tsx` — 집 모형. 미리 구운 그림을 겹치고 로봇과 먼지만 canvas 에 그린다
 - `lib/scoring.ts` — 점수 계산. `backend/app/services/scoring.py` 와 같은 규칙이다
 - `lib/situations.ts` — 여덟 상황, 하루 열 장면, 설명 문장, 예시 센서값
-- `lib/house/` — 좌표, 로봇의 길, 장면
+- `lib/house/` — 좌표, 로봇의 길, 장면, 센서가 놓인 자리
+- `components/house/Signals.tsx` — 신호가 켜져 로봇에게 가고 점수가 정해지기까지의 네 박자
 - `lib/types.ts` — 백엔드 schema 와 1:1 (변경 시 양쪽 동시 업데이트)
 
 모양의 기준은 루트 [`DESIGN.md`](../DESIGN.md)에 있다.
