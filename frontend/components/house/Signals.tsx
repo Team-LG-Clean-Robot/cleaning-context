@@ -93,10 +93,11 @@ function boxAt(side: Side, [x, y]: XY, w: number, h: number): Box {
 }
 
 const meets = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+const shared = (a: Box, b: Box) => (meets(a, b) ? (Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * (Math.min(a[3], b[3]) - Math.max(a[1], b[1])) : 0);
 
 /**
  * 쪽지를 점의 어느 쪽에 펼지 정한다. 방 이름표나 먼저 놓은 쪽지와 겹치면 다른 쪽을 찾고,
- * 네 쪽이 다 막히면 점만 남긴다(null). 가까이 보는 동안에도 맞도록 자리는 그림 좌표에서 셈한다.
+ * 네 쪽이 다 막히면 점만 남긴다(null). 모델이 알아챈 신호는 접지 않고 가장 덜 가리는 쪽에 편다. 가까이 보는 동안에도 맞도록 자리는 그림 좌표에서 셈한다.
  */
 function usePlaces(root: RefObject<HTMLElement | null>, signals: Signal[], quiet: Signal[], names: boolean, { cx, cy, z }: View) {
   const [sides, setSides] = useState<Record<string, Side | null>>({});
@@ -139,7 +140,12 @@ function usePlaces(root: RefObject<HTMLElement | null>, signals: Signal[], quiet
           const b = boxAt(side, at(s), w, el.offsetHeight);
           return b[0] >= min && b[2] <= max && ![...taken, ...dots].some((t) => meets(b, t));
         };
-        const side = left > 0 ? (TRY[s.side].find(free) ?? null) : null;
+        const least = () => {
+          const spots = TRY[s.side].map((side) => ({ side, b: boxAt(side, at(s), w, el.offsetHeight) })).filter(({ b }) => b[0] >= min && b[2] <= max);
+          const hides = (b: Box) => [...taken, ...dots].reduce((sum, t) => sum + shared(b, t), 0);
+          return spots.sort((p, q) => hides(p.b) - hides(q.b))[0]?.side;
+        };
+        const side = left > 0 ? (TRY[s.side].find(free) ?? (s.model ? least() : null) ?? null) : null;
         next[s.id] = side;
         if (!side) continue;
         left -= 1;
