@@ -11,7 +11,7 @@ dependencies = [
   "python-dotenv>=1.0",
   "openai>=1.30",
   "numpy>=1.26",
-  "scikit-learn>=1.4",
+  "scikit-learn>=1.8,<1.9",  # app/ml/location_model.joblib 을 만든 판. 1.10 은 이 파일을 읽지 못한다
   "joblib>=1.3",
 ]
 

@@ -65,6 +65,10 @@ class SensorInferenceEngine:
     # ────────────────────────── trigger matchers ──────────────────────────
 
     def _matches(self, trigger: dict[str, Any], readings: list[SensorReading], ctx: "_Context") -> bool:
+        # context 조건 (시간 의존 — time_to_sleep_min_lte 등). any_of 로 묶인 규칙에도 똑같이 건다
+        if not _check_context(trigger.get("context", {}), ctx):
+            return False
+
         if "any_of" in trigger:
             return any(self._matches(sub, readings, ctx) for sub in trigger["any_of"])
 
@@ -74,11 +78,6 @@ class SensorInferenceEngine:
 
         candidates = [r for r in readings if r.sensor_id == sensor_id]
         if not candidates:
-            return False
-
-        # context 조건 (시간 의존 — time_to_sleep_min_lte 등)
-        ctx_cond = trigger.get("context", {})
-        if not _check_context(ctx_cond, ctx):
             return False
 
         # state match 조건

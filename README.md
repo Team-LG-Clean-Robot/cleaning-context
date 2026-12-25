@@ -26,7 +26,7 @@
 |---|---|
 | 핵심 결과 | 8개 생활 시나리오, 하루 열 장면 이어 보기, IoT 센서 추론, ML 사용자 위치 추정, rule-based scoring, LLM explanation fallback |
 | 기술 포인트 | raw 센서는 edge에 두고 high-level event만 API로 넘기는 Privacy-on-Edge 경계, JSON 카탈로그 기반 확장 구조 |
-| 검증 | backend pytest 61 passed, deterministic scoring golden tests, cached LLM responses for demo resilience |
+| 검증 | backend pytest 63 passed, deterministic scoring golden tests, cached LLM responses for demo resilience |
 | 산출물 | [라이브 데모](https://robot-cleaner.askewly.com/) · [최종 산출물](./exports/) · [기술 기획서](./TECHNICAL_PLAN.md) |
 
 ## 무엇을 만들었나

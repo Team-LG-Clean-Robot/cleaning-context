@@ -78,6 +78,29 @@ def test_bed_sensor_with_sleep_far_does_not_trigger_30min():
     assert "pre_sleep_30min" not in [e.event_id for e in events]
 
 
+def test_bed_sensor_within_2h_triggers_pre_sleep_2h():
+    # current_time 21:30, sleep_time 23:00 → 90분 남음
+    events = _evaluate(
+        [_reading("bed_sensor", {"occupied": True})],
+        current_time="21:30",
+        sleep_time="23:00",
+    )
+    assert "pre_sleep_2h" in [e.event_id for e in events]
+
+
+def test_bedroom_signals_in_the_morning_do_not_trigger_pre_sleep_2h():
+    # any_of 로 묶인 규칙에도 시각 조건이 걸려야 한다 — 07:00 은 취침까지 16시간
+    events = _evaluate(
+        [
+            _reading("bed_sensor", {"occupied": True}),
+            _reading("motion_sensor", {"room_id": "bedroom"}, room_id="bedroom"),
+        ],
+        current_time="07:00",
+        sleep_time="23:00",
+    )
+    assert "pre_sleep_2h" not in [e.event_id for e in events]
+
+
 def test_tv_30min_triggers_tv_watching():
     events = _evaluate([_reading("tv", {"state": "on", "duration_min": 31})])
     assert "tv_watching" in [e.event_id for e in events]
