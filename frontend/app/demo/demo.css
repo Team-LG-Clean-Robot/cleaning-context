@@ -101,6 +101,11 @@
 .rules ul { display: grid; align-content: start; gap: 10px; padding-top: 40px; font-size: 15px; line-height: 1.6; color: var(--soft); }
 .score .note { max-width: 62em; margin-top: 26px; font-size: 14px; line-height: 1.65; color: var(--soft); }
 
+/* 세 칸이 겨우 들어가는 폭(태블릿 가로)에서는 집이 작아 이름표가 시각과 단추까지 온다. 시각은 양옆 제목 높이로 올려 조금 당기고, 단추는 조금 내린다. */
+@media (min-width: 1161px) and (max-width: 1260px) {
+  .clock { left: 44px; top: clamp(-60px, 50% - 50svh + 130px, 3%); }
+  .run-ctl { bottom: -6px; }
+}
 @media (max-width: 1160px) and (min-width: 901px) {
   .demo-main { grid-template-columns: 220px minmax(0, 1fr); }
   .demo-say { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding-top: 12px; }

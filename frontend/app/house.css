@@ -111,11 +111,11 @@
 .sig-card[data-side="left"], .sig-quiet[data-side="left"] { right: 16px; top: 0; transform: translateY(-50%); transform-origin: 100% 50%; }
 .sig-card[data-side="left"]::before { right: -21px; top: calc(50% - 5px); }
 .sig-quiet[data-side="left"]::before { right: -19px; top: calc(50% - 3px); }
-.sig-card[data-side="top"], .sig-quiet[data-side="top"] { left: 0; bottom: 15px; transform: translateX(-50%); transform-origin: 50% 100%; }
-.sig-card[data-side="top"]::before { left: calc(50% - 5px); bottom: -20px; }
+.sig-card[data-side="top"], .sig-quiet[data-side="top"] { left: var(--dx, 0); bottom: 15px; transform: translateX(-50%); transform-origin: 50% 100%; }
+.sig-card[data-side="top"]::before { left: calc(50% - 5px - var(--dx, 0px)); bottom: -20px; }
 .sig-quiet[data-side="top"]::before { left: calc(50% - 3px); bottom: -18px; }
-.sig-card[data-side="bottom"], .sig-quiet[data-side="bottom"] { left: 0; top: 15px; transform: translateX(-50%); transform-origin: 50% 0; }
-.sig-card[data-side="bottom"]::before { left: calc(50% - 5px); top: -20px; }
+.sig-card[data-side="bottom"], .sig-quiet[data-side="bottom"] { left: var(--dx, 0); top: 15px; transform: translateX(-50%); transform-origin: 50% 0; }
+.sig-card[data-side="bottom"]::before { left: calc(50% - 5px - var(--dx, 0px)); top: -20px; }
 .sig-quiet[data-side="bottom"]::before { left: calc(50% - 3px); top: -18px; }
 /* 쉬는 센서는 점만 두고, 이름이 필요한 장면에서만 이름을 켠다. */
 .sig-quiet { font-size: clamp(11px, 1.4cqw, 13px); font-weight: 600; color: transparent; transition: color 0.4s; }

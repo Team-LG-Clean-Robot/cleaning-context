@@ -26,7 +26,7 @@ export function Decision({ sit, rooms, phase, order, title, say, open, onOpen, t
     return rank(a) - rank(b);
   });
   return (
-    <section className="demo-say" data-told={told} aria-label="결정">
+    <section className="demo-say" data-told={told} aria-label="결정" data-beside>
       <div aria-live="polite">
         <h2>{title}</h2>
         <p>{say}</p>

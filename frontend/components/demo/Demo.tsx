@@ -125,7 +125,7 @@ export function Demo() {
       <SiteHeader here="demo" />
 
       <div className="demo-main">
-        <section className="demo-pick" aria-label="상황">
+        <section className="demo-pick" aria-label="상황" data-beside>
           <h1>
             상황마다
             <br />

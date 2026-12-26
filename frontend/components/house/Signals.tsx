@@ -72,6 +72,8 @@ export function Wires({ signals, to, beat, still }: { signals: Signal[]; to: XY;
 
 export type View = { cx: number; cy: number; z: number };
 type Box = [left: number, top: number, right: number, bottom: number];
+/** 펼친 쪽. dx 는 위나 아래에 펴면서 옆으로 민 거리(px). */
+type Place = { side: Side; dx: number };
 
 /** 그 기기에 맞는 쪽부터, 막히면 다음 쪽을 본다. */
 const TRY: Record<Side, Side[]> = {
@@ -85,22 +87,22 @@ const GAP = 16;
 /** 이 폭보다 좁으면 쉬는 센서의 이름을 감추고 쪽지도 넷까지만 편다. house.css 의 @container 와 같다. */
 const NARROW = 620;
 
-function boxAt(side: Side, [x, y]: XY, w: number, h: number): Box {
+function boxAt(side: Side, [x, y]: XY, w: number, h: number, dx = 0): Box {
   if (side === "right") return [x + GAP, y - h / 2, x + GAP + w, y + h / 2];
   if (side === "left") return [x - GAP - w, y - h / 2, x - GAP, y + h / 2];
-  if (side === "top") return [x - w / 2, y - GAP - h, x + w / 2, y - GAP];
-  return [x - w / 2, y + GAP, x + w / 2, y + GAP + h];
+  if (side === "top") return [x + dx - w / 2, y - GAP - h, x + dx + w / 2, y - GAP];
+  return [x + dx - w / 2, y + GAP, x + dx + w / 2, y + GAP + h];
 }
 
 const meets = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
 const shared = (a: Box, b: Box) => (meets(a, b) ? (Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * (Math.min(a[3], b[3]) - Math.max(a[1], b[1])) : 0);
 
 /**
- * 쪽지를 점의 어느 쪽에 펼지 정한다. 방 이름표나 먼저 놓은 쪽지와 겹치면 다른 쪽을 찾고,
+ * 쪽지를 점의 어느 쪽에 펼지 정한다. 방 이름표나 먼저 놓은 쪽지, 시각과 단추(data-keep), 옆 칸(data-beside)과 겹치면 다른 쪽을 찾고,
  * 네 쪽이 다 막히면 점만 남긴다(null). 모델이 알아챈 신호는 접지 않고 가장 덜 가리는 쪽에 편다. 가까이 보는 동안에도 맞도록 자리는 그림 좌표에서 셈한다.
  */
 function usePlaces(root: RefObject<HTMLElement | null>, signals: Signal[], quiet: Signal[], names: boolean, { cx, cy, z }: View) {
-  const [sides, setSides] = useState<Record<string, Side | null>>({});
+  const [places, setPlaces] = useState<Record<string, Place | null>>({});
   useLayoutEffect(() => {
     const stage = root.current?.closest<HTMLElement>(".house-stage");
     if (!stage || !signals.length) return;
@@ -116,17 +118,19 @@ function usePlaces(root: RefObject<HTMLElement | null>, signals: Signal[], quiet
         return [(0.5 + ((x / STAGE_W) * 100 - cx) * z * 0.01) * home.width, (0.5 + ((y / STAGE_H) * 100 - cy) * z * 0.01) * home.height];
       };
       const card = (id: string) => stage.querySelector<HTMLElement>(`[data-sig="${id}"]`);
-      const taken: Box[] = [...stage.querySelectorAll(".house-tag"), ...(stage.parentElement?.querySelectorAll("[data-keep]") ?? [])].map((el) => {
+      const boxOf = (el: Element): Box => {
         const r = el.getBoundingClientRect();
         return [r.left - home.left - 5, r.top - home.top - 2, r.right - home.left + 5, r.bottom - home.top + 2];
-      });
+      };
+      const beside = [...document.querySelectorAll("[data-beside]")].map(boxOf);
+      const taken: Box[] = [...stage.querySelectorAll(".house-tag"), ...(stage.parentElement?.querySelectorAll("[data-keep]") ?? [])].map(boxOf).concat(beside);
       if (names && !narrow) {
         for (const s of quiet) {
           const el = card(s.id);
           if (el) taken.push(boxAt(s.side, at(s), el.offsetWidth, el.offsetHeight));
         }
       }
-      const next: Record<string, Side | null> = {};
+      const next: Record<string, Place | null> = {};
       let left = narrow ? 4 : 6;
       for (const s of signals) {
         const el = card(s.id);
@@ -136,8 +140,16 @@ function usePlaces(root: RefObject<HTMLElement | null>, signals: Signal[], quiet
           const [x, y] = at(o);
           return [x - 7, y - 7, x + 7, y + 7];
         });
-        const free = (side: Side) => {
+        // 위나 아래에 펴다 옆 칸에 닿으면 닿는 만큼 민다. 점이 쪽지 밑을 벗어날 만큼은 밀지 않는다.
+        const push = (side: Side) => {
           const b = boxAt(side, at(s), w, el.offsetHeight);
+          const wall = side === "top" || side === "bottom" ? beside.find((t) => meets(b, t)) : undefined;
+          if (!wall) return 0;
+          const dx = wall[0] > at(s)[0] ? Math.floor(wall[0] - b[2]) : Math.ceil(wall[2] - b[0]);
+          return Math.abs(dx) <= w / 2 - 14 ? dx : 0;
+        };
+        const free = (side: Side) => {
+          const b = boxAt(side, at(s), w, el.offsetHeight, push(side));
           return b[0] >= min && b[2] <= max && ![...taken, ...dots].some((t) => meets(b, t));
         };
         const least = () => {
@@ -146,13 +158,15 @@ function usePlaces(root: RefObject<HTMLElement | null>, signals: Signal[], quiet
           return spots.sort((p, q) => hides(p.b) - hides(q.b))[0]?.side;
         };
         const side = left > 0 ? (TRY[s.side].find(free) ?? (s.model ? least() : null) ?? null) : null;
-        next[s.id] = side;
+        const dx = side ? push(side) : 0;
+        next[s.id] = side && { side, dx };
         if (!side) continue;
         left -= 1;
-        const [x0, y0, x1, y1] = boxAt(side, at(s), w, el.offsetHeight);
+        const [x0, y0, x1, y1] = boxAt(side, at(s), w, el.offsetHeight, dx);
         taken.push([x0 - 3, y0 - 3, x1 + 3, y1 + 3]);
       }
-      setSides((was) => (signals.every((s) => was[s.id] === next[s.id]) ? was : next));
+      const same = (a: Place | null | undefined, b: Place | null | undefined) => a === b || (!!a && !!b && a.side === b.side && a.dx === b.dx);
+      setPlaces((was) => (signals.every((s) => same(was[s.id], next[s.id])) ? was : next));
     };
     place();
     const size = new ResizeObserver(place);
@@ -165,7 +179,7 @@ function usePlaces(root: RefObject<HTMLElement | null>, signals: Signal[], quiet
       size.disconnect();
     };
   }, [root, signals, quiet, names, cx, cy, z]);
-  return sides;
+  return places;
 }
 
 /* ── 기기에 붙는 점과 읽은 값 ────────────────────────────────── */
@@ -173,7 +187,7 @@ function usePlaces(root: RefObject<HTMLElement | null>, signals: Signal[], quiet
 /** quiet 는 켜져 있지만 이번 결정에는 쓰이지 않은 센서다. names 를 주면 이름도 적고, means 를 주면 신호마다 알아챈 상황을 잇는다. */
 export function SignalPins({ signals, quiet, beat, names, means, view }: { signals: Signal[]; quiet: Signal[]; beat: number; names: boolean; means: boolean; view: View }) {
   const root = useRef<HTMLDivElement>(null);
-  const sides = usePlaces(root, signals, quiet, names, view);
+  const places = usePlaces(root, signals, quiet, names, view);
   return (
     <div ref={root} className="contents">
       {quiet.filter((s) => names || !s.outside).map((s) => (
@@ -183,7 +197,7 @@ export function SignalPins({ signals, quiet, beat, names, means, view }: { signa
       ))}
       {signals.map((s, i) => (
         <Pin key={s.id} at={s.at} z={s.z} className="sig">
-          <span className="sig-card" data-sig={s.id} data-side={sides[s.id] ?? s.side} data-bare={sides[s.id] === null} data-on={beat >= BEAT.seen} style={{ "--i": i } as CSSProperties} aria-hidden>
+          <span className="sig-card" data-sig={s.id} data-side={places[s.id]?.side ?? s.side} data-bare={places[s.id] === null} data-on={beat >= BEAT.seen} style={{ "--i": i, "--dx": `${places[s.id]?.dx ?? 0}px` } as CSSProperties} aria-hidden>
             <span>{s.name} <b>{s.text}</b></span>
             {means && (
               <em data-on={beat >= BEAT.judged}>
