@@ -1,12 +1,16 @@
 import Link from "next/link";
 
-/** 로봇이 지나간 자리. 탭 아이콘과 같은 그림이다. */
+/** 로봇이 지나간 길로 그린 L. 탭 아이콘과 같은 그림이다. 로봇 둘레는 뚫려 있어 시각마다 바뀌는 바탕이 비친다. */
 export function Mark() {
   return (
-    <svg viewBox="0 0 512 512" aria-hidden className="mark">
-      <path d="M304 208 L60 452" stroke="currentColor" strokeOpacity="0.25" strokeWidth="276" strokeLinecap="round" />
-      <circle cx="304" cy="208" r="138" fill="var(--accent)" />
-      <circle cx="304" cy="208" r="44" fill="var(--on-accent)" />
+    <svg viewBox="65 67 386 386" aria-hidden className="mark">
+      <mask id="mark-gap" maskUnits="userSpaceOnUse" x="65" y="67" width="386" height="386">
+        <rect x="65" y="67" width="386" height="386" fill="#fff" />
+        <circle cx="350" cy="360" r="96" />
+      </mask>
+      <path d="M162 150 V360 H350" fill="none" stroke="currentColor" strokeWidth="156" strokeLinecap="round" strokeLinejoin="round" mask="url(#mark-gap)" />
+      <circle cx="350" cy="360" r="80" fill="var(--accent)" />
+      <circle cx="350" cy="360" r="27" fill="var(--on-accent)" />
     </svg>
   );
 }
