@@ -181,7 +181,7 @@ html { scroll-behavior: smooth; }
   .how-stage { height: 100svh; margin-inline: 0; padding-top: 0; align-items: center; mask-image: none; }
   .how-stage .house-stage { width: min(100%, (100svh - 60px) * 1.25); }
   .how-steps li { min-height: 70svh; justify-content: center; padding: 0 var(--side) 0 20px; }
-  .how-sum { bottom: 8px; }
+  .how-sum { bottom: 8px; font-size: clamp(12px, 2.6vw, 15px); }
   .how-say { bottom: 12px; }
 }
 /* 칸이 좁아 첫 칸의 방 이름과 사람 표시가 부딪치는 폭 */
