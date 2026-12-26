@@ -125,7 +125,8 @@ export function readSensors(s: Situation): Reading[] {
   };
   return [
     { id: "door_lock", name: "현관문", text: has("user_returned") ? "밖에서 열림" : has("user_left") ? "밖에서 잠김" : "잠김" },
-    { id: "motion_sensor", name: "움직임", text: s.user && !asleep ? `${ROOM_LABEL[s.user]}에 있음` : "없음" },
+    // 센서는 움직임이 잡힌 방만 안다. 사람이 그 방에 있다는 것은 알아챈 상황(「거실에 사람」)에 적는다.
+    { id: "motion_sensor", name: "움직임", text: s.user && !asleep ? ROOM_LABEL[s.user] : "없음" },
     { id: "induction", name: "인덕션", text: has("cooking_active") ? "1,800W로 6분째 켜짐" : has("cooking_done") ? "방금 꺼짐" : has("meal_finished") ? "40분 전에 꺼짐" : "꺼짐" },
     { id: "microwave", name: "전자레인지", text: has("cooking_active") ? "3분째 켜짐" : "꺼짐" },
     { id: "refrigerator", name: "냉장고", text: has("meal_prep") ? "한 시간에 6번 열림" : has("meal_finished") ? "한 시간에 3번 열림" : asleep ? "닫힘" : "한 시간에 1번 열림" },
